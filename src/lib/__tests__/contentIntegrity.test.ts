@@ -162,29 +162,32 @@ describe("Dated news entry schema", () => {
     ).toEqual([]);
   });
 
-  it("includes the October releases in date order and in the sitemap", async () => {
+  it("includes the recent releases in date order and in the sitemap", async () => {
     const { getNewsEntries } = await import("../content");
     const { default: sitemap } = await import("../../app/sitemap");
     const { SITE_URL } = await import("../siteConfig");
     const news = getNewsEntries();
-    expect(news.map((entry) => entry.slug).slice(0, 3)).toEqual([
-      "2026-10-06-01-mistral-large-4-enters-public-preview",
-      "2026-10-06-02-decisions-api-turns-images-into-typed-answers",
-      "2026-10-03-01-kolibri-brings-a-german-first-model-to-open-weights",
+    expect(news.map((entry) => entry.slug).slice(0, 6)).toEqual([
+      "2026-12-22-01-kimi-k3-2-flash-is-cheap-if-you-turn-it-down",
+      "2026-12-21-01-opus-5-6-and-sonnet-5-6-keep-their-prices",
+      "2026-12-18-01-gemini-helium-and-neon-fill-in-below-carbon",
+      "2026-12-17-01-mistral-5-nano-and-flash-enter-public-preview",
+      "2026-12-11-01-gpt-6-3-astra-completes-a-new-openai-lineup",
+      "2026-12-02-01-glm-5-4-adds-vision-at-the-same-price",
     ]);
-    for (const entry of news.slice(0, 3)) {
+    for (const entry of news.slice(0, 6).filter((e) => e.frontmatter.indexable)) {
       expect(sitemap()).toContainEqual(expect.objectContaining({
         url: `${SITE_URL}/chapters/what-is-happening/${entry.slug}`,
-        lastModified: "2026-10-07",
+        lastModified: entry.frontmatter.lastVerifiedAt,
       }));
     }
   });
 
-  it("keeps the focused news index at 33 entries", () => {
+  it("keeps the focused news index at 41 entries", () => {
     const indexable = entries.filter(
       ({ frontmatter }) => frontmatter.indexable === true,
     );
-    expect(indexable).toHaveLength(33);
+    expect(indexable).toHaveLength(41);
   });
 
   it("keeps visible metadata out of entry bodies", () => {

@@ -1,0 +1,14 @@
+---
+title: "Mistral 5 Nano and Flash enter public preview"
+publishedAt: '2026-12-17'
+lastVerifiedAt: '2026-12-30'
+primarySourceUrl: 'https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview'
+indexable: false
+---
+Mistral started its fifth generation at the small end. **Mistral 5 Nano** costs $0.105 input and $0.30 output per million tokens. **Mistral 5 Flash** costs $0.21 and $0.60. Both are in public preview on the Mistral API, and both have open weights. [Release note](https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview).
+
+They share the same outline: text and image input, a 1M-token context, up to 256K output tokens, function calling, and structured output. Flash is aimed at agentic and coding work, and Nano at high-volume jobs where latency and cost matter most. [Flash](https://docs.mistral.ai/models/mistral-5-flash), [Nano](https://docs.mistral.ai/models/mistral-5-nano).
+
+The output rate is the interesting part. Mistral 5 Flash charges half of what DeepSeek-V4.1-Flash does at peak, and Nano charges less than Claude Haiku 5.5 or GPT-6 Luna. A low rate says nothing about retries, so compare them on a batch whose answers you already know.
+
+Neither is in the [model tools](/chapters/reasoning-vs-fast) while they are in preview. Mistral Large 4 remains the Mistral entry there, at $0.70 / $2.10.

@@ -1,0 +1,26 @@
+---
+title: "Gemini Helium and Neon fill in below Carbon"
+publishedAt: '2026-12-18'
+lastVerifiedAt: '2026-12-30'
+primarySourceUrl: 'https://aistudio.google.com/docs/choosing-a-model'
+indexable: true
+---
+Google's Gemini lineup has been rebuilt since November. **Gemini Helium**, generally available since December 18, is the fast one. **Gemini 4 Neon**, from November 18, is the middle. Gemini 4 Carbon stays at the top. [Changelog](https://aistudio.google.com/docs/changelog).
+
+| Model | Input / output per 1M tokens | Default thinking |
+| --- | --- | --- |
+| Gemini 4 Carbon | $4 / $20 | medium |
+| Gemini 4 Neon | $3 / $15 | high |
+| Gemini Helium | $1.50 / $7.50 | high |
+
+Google's advice is easy to use, because it asks who is waiting. Choose **Neon** for multi-file refactoring and debugging where a developer or an agent needs the answer now. Choose **Carbon** for background runs that take hours, or when Neon gets stuck at high effort. Choose **Helium** for high-volume work, parallel subagents, and everyday tasks. [Choosing a model](https://aistudio.google.com/docs/choosing-a-model).
+
+It also suggests a handoff: let Carbon or Neon plan the change or find the bug, then pass the conversation to Helium for the edits and the tests. That is the same split as the [mixed pipeline in Chapter 1](/chapters/reasoning-vs-fast), inside one provider.
+
+**Argon did not last.** Google's first Gemini 4 model is deprecated, and requests from existing projects have gone to Carbon since December 15. They cost the same, but Carbon spends more thinking tokens, so an unchanged Argon integration can produce a larger bill. If Argon was your everyday model, test Neon instead of accepting the redirect.
+
+**Gemini 3.8 Flash doubles in price on January 1.** Its introductory $0.75 / $3.75 ends on December 31, and the new $1.50 / $7.50 is exactly what Helium costs. Google still serves 3.8 Flash, but the model guide no longer lists it. [Pricing](https://aistudio.google.com/docs/pricing).
+
+One more date: from January 12, 2027, cache writes on Gemini 4 models cost 1.25× the base input rate.
+
+On this site, Neon replaces Argon and Helium replaces 3.8 Flash in the [model tools](/chapters/reasoning-vs-fast). Both are marked “not tested.”

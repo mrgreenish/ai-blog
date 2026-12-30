@@ -1,0 +1,26 @@
+---
+title: "Opus 5.6 and Sonnet 5.6 keep their prices"
+publishedAt: '2026-12-21'
+lastVerifiedAt: '2026-12-30'
+primarySourceUrl: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6'
+indexable: true
+---
+Anthropic released **Claude Opus 5.6** and **Claude Sonnet 5.6** on December 21. Opus stays at $4 input and $20 output per million tokens, and Sonnet at $2 and $10. Both keep the 1M-token context and 128K output of the 5.5 models. [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing).
+
+The same rate does not mean the same bill. Anthropic says a Claude Code run on Sonnet 5.6 costs about 10% more at default effort, because the model pulls more into its context, and suggests low effort for cost-sensitive work. For Opus it reports a similar or lower cost per task. [Announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6).
+
+On Anthropic's own table, Opus 5.6 scores 57.6% on FrontierCode 2.0, against 47.3% for Opus 5.5 and 50.2% for Fable 5.2. Sonnet 5.6 scores 52.1%, against 42.2% for Sonnet 5.5. Not every number went up: on Terminal-Bench 4.1, Sonnet 5.6 scores 67.9% and Sonnet 5.5 scored 68.8%. These are vendor results.
+
+**Check these before you change the model ID:**
+
+- **Data retention.** Opus 5.6 requires 30-day retention unless your organization is eligible for zero data retention. On the Claude API, a request that does not meet this returns an error. Opus 5.5 had no such rule.
+- **Edited history.** On both models, changing the system prompt, the tools, or an earlier message in a conversation with thinking blocks returns an error by default. Append; do not rewrite.
+- **Thinking on Sonnet.** It can no longer be switched off, and the default effort drops from `high` to `medium`. Set `high` yourself if you relied on it.
+- **Structured output.** Most keywords outside JSON Schema, such as `nullable`, are rejected, and a new `schema_enforcement_failed` stop reason needs handling.
+- **Fast mode.** Opus 5.6 fast mode is only on Google Cloud so far. On the first-party Claude API, use Opus 5.5 for fast mode or drop the setting.
+
+The full lists are in [What's new in Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) and [What's new in Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6).
+
+Both models also ship with stricter safeguards. Some requests about biology, cybersecurity, cryptography, and, on Opus, pretraining of language models are redirected to an earlier model. Anthropic calls the current settings conservative. If your work touches those areas, log which model answered.
+
+On this site, both replace their 5.5 versions in the [model tools](/chapters/reasoning-vs-fast). Neither has local results yet; both are marked “not tested.”

@@ -73,8 +73,8 @@ const TEMPLATES: Template[] = [
         label: "Scaffold",
         description: "Component structure, boilerplate, file setup",
         defaultTier: "balanced",
-        defaultModelId: "gpt-5.6-terra",
-        recommendedModelId: "gpt-5.6-terra",
+        defaultModelId: "gpt-6.1-terra",
+        recommendedModelId: "gpt-6.1-terra",
         inputTokens: 1000,
         outputTokens: 2000,
       },
@@ -83,8 +83,8 @@ const TEMPLATES: Template[] = [
         label: "Business logic",
         description: "Core feature logic, edge cases, state",
         defaultTier: "balanced",
-        defaultModelId: "gpt-5.6-terra",
-        recommendedModelId: "gpt-5.6-terra",
+        defaultModelId: "gpt-6.1-terra",
+        recommendedModelId: "gpt-6.1-terra",
         inputTokens: 2000,
         outputTokens: 3000,
       },
@@ -93,8 +93,8 @@ const TEMPLATES: Template[] = [
         label: "Code review",
         description: "Architecture, patterns, security concerns",
         defaultTier: "reasoning",
-        defaultModelId: "gpt-5.6-sol",
-        recommendedModelId: "gpt-5.6-sol",
+        defaultModelId: "gpt-6.2-sol",
+        recommendedModelId: "gpt-6.2-sol",
         inputTokens: 3000,
         outputTokens: 1000,
       },
@@ -103,8 +103,8 @@ const TEMPLATES: Template[] = [
         label: "Tests",
         description: "Unit tests, edge case coverage",
         defaultTier: "balanced",
-        defaultModelId: "gpt-5.6-terra",
-        recommendedModelId: "gpt-5.6-terra",
+        defaultModelId: "gpt-6.1-terra",
+        recommendedModelId: "gpt-6.1-terra",
         inputTokens: 1500,
         outputTokens: 2500,
       },
@@ -119,8 +119,8 @@ const TEMPLATES: Template[] = [
         label: "Reproduce",
         description: "Isolate the failing case, minimal repro",
         defaultTier: "fast",
-        defaultModelId: "gpt-5.6-luna",
-        recommendedModelId: "gpt-5.6-luna",
+        defaultModelId: "gpt-6-luna",
+        recommendedModelId: "gpt-6-luna",
         inputTokens: 1000,
         outputTokens: 1000,
       },
@@ -129,8 +129,8 @@ const TEMPLATES: Template[] = [
         label: "Diagnose",
         description: "Trace root cause through execution path",
         defaultTier: "reasoning",
-        defaultModelId: "gpt-5.6-sol",
-        recommendedModelId: "gpt-5.6-sol",
+        defaultModelId: "gpt-6.2-sol",
+        recommendedModelId: "gpt-6.2-sol",
         inputTokens: 2500,
         outputTokens: 2000,
       },
@@ -139,8 +139,8 @@ const TEMPLATES: Template[] = [
         label: "Fix",
         description: "Implement the targeted fix",
         defaultTier: "balanced",
-        defaultModelId: "gpt-5.6-terra",
-        recommendedModelId: "gpt-5.6-terra",
+        defaultModelId: "gpt-6.1-terra",
+        recommendedModelId: "gpt-6.1-terra",
         inputTokens: 2000,
         outputTokens: 2500,
       },
@@ -149,8 +149,8 @@ const TEMPLATES: Template[] = [
         label: "Verify",
         description: "Confirm fix, check for regressions",
         defaultTier: "fast",
-        defaultModelId: "gpt-5.6-luna",
-        recommendedModelId: "gpt-5.6-luna",
+        defaultModelId: "gpt-6-luna",
+        recommendedModelId: "gpt-6-luna",
         inputTokens: 1500,
         outputTokens: 1000,
       },
@@ -165,8 +165,8 @@ const TEMPLATES: Template[] = [
         label: "Plan",
         description: "Break spec into files, decisions, approach",
         defaultTier: "reasoning",
-        defaultModelId: "claude-fable-5.1",
-        recommendedModelId: "claude-fable-5.1",
+        defaultModelId: "claude-fable-5.2",
+        recommendedModelId: "claude-fable-5.2",
         inputTokens: 1500,
         outputTokens: 2000,
       },
@@ -175,8 +175,8 @@ const TEMPLATES: Template[] = [
         label: "Implement",
         description: "Write the code against the plan",
         defaultTier: "balanced",
-        defaultModelId: "gpt-5.6-terra",
-        recommendedModelId: "gpt-5.6-terra",
+        defaultModelId: "gpt-6.1-terra",
+        recommendedModelId: "gpt-6.1-terra",
         inputTokens: 2000,
         outputTokens: 4000,
       },
@@ -185,8 +185,8 @@ const TEMPLATES: Template[] = [
         label: "Review",
         description: "Architecture review, catch mistakes",
         defaultTier: "reasoning",
-        defaultModelId: "gpt-5.6-sol",
-        recommendedModelId: "gpt-5.6-sol",
+        defaultModelId: "gpt-6.2-sol",
+        recommendedModelId: "gpt-6.2-sol",
         inputTokens: 4000,
         outputTokens: 1500,
       },
@@ -195,8 +195,8 @@ const TEMPLATES: Template[] = [
         label: "PR description",
         description: "Write PR description from spec + diff",
         defaultTier: "fast",
-        defaultModelId: "gpt-5.6-luna",
-        recommendedModelId: "gpt-5.6-luna",
+        defaultModelId: "gpt-6-luna",
+        recommendedModelId: "gpt-6-luna",
         inputTokens: 2000,
         outputTokens: 1000,
       },
@@ -422,7 +422,7 @@ function PipelineBuilder() {
   const sonnetCostBase = useMemo(
     () =>
       calcTotalCost(
-        Object.fromEntries(template.steps.map((s) => [s.id, "sonnet-5.5"])),
+        Object.fromEntries(template.steps.map((s) => [s.id, "sonnet-5.6"])),
         template.steps,
       ),
     [template],
@@ -431,7 +431,7 @@ function PipelineBuilder() {
     () =>
       calcTotalCost(
         Object.fromEntries(
-          template.steps.map((s) => [s.id, "claude-fable-5.1"]),
+          template.steps.map((s) => [s.id, "claude-fable-5.2"]),
         ),
         template.steps,
       ),
@@ -509,7 +509,7 @@ function PipelineBuilder() {
           <PipelineCostBar
             label={
               retries === 1
-                ? "All Sonnet 5.5"
+                ? "All Sonnet 5.6"
                 : `All Sonnet (${retries} attempts)`
             }
             cost={sonnetCost}
@@ -519,7 +519,7 @@ function PipelineBuilder() {
           <PipelineCostBar
             label={
               retries === 1
-                ? "All Fable 5.1"
+                ? "All Fable 5.2"
                 : `All Fable (${retries} attempts)`
             }
             cost={fableCost}
@@ -598,7 +598,7 @@ function PipelineBuilder() {
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-lg text-xs text-fg-muted">
-            Provider API estimates. Full registry checked {PRICING_META.verifiedDate}; Mistral checked separately 2026-10-07. Mistral’s 50% launch offer is interpreted as October 6–19 inclusive.
+            Provider API estimates. Full registry checked {PRICING_META.verifiedDate}.
             Excludes subscription allowances, caching, and tool fees.
           </p>
           <CopyButton
@@ -614,7 +614,7 @@ function PipelineBuilder() {
                 ),
                 "",
                 `Mixed pipeline: ${mixedAttempts} attempt(s), ${formatCost(mixedCost)} per workflow.`,
-                `Single-model alternatives: ${retries} attempt(s), Sonnet 5.5 ${formatCost(sonnetCost)}, Fable 5.1 ${formatCost(fableCost)}.`,
+                `Single-model alternatives: ${retries} attempt(s), Sonnet 5.6 ${formatCost(sonnetCost)}, Fable 5.2 ${formatCost(fableCost)}.`,
                 "Estimates assume full-workflow retries, not guaranteed success. API token rates only.",
               ].join("\n")
             }

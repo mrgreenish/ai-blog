@@ -1,0 +1,23 @@
+---
+title: "Cursor is now Grok Build"
+publishedAt: '2026-11-30'
+lastVerifiedAt: '2026-12-30'
+primarySourceUrl: 'https://grok.com/news/cursor-is-now-grok-build'
+indexable: true
+---
+On November 30, Cursor became **Grok Build**. The editor is now the Grok Build desktop app, and the Grok Build terminal app is its companion. The announcement says the IDE, agent sessions, and third-party models work as they did before. [Announcement](https://grok.com/news/cursor-is-now-grok-build).
+
+If your team has a repository full of Cursor configuration, the useful answer is that you can leave it alone. The current documentation still uses these paths:
+
+- Project rules in `.cursor/rules`, plus `AGENTS.md`. [Rules](https://docs.grok.com/build/agents-window/rules).
+- Skills in `.cursor/skills` and `.agents/skills`. [Skills](https://docs.grok.com/build/agents-window/skills).
+- Hooks in `.cursor/hooks.json`, and MCP servers in `.cursor/mcp.json`. [Hooks](https://docs.grok.com/build/agents-window/hooks), [MCP](https://docs.grok.com/build/agents-window/mcp).
+- Review guidance in `.cursor/BUGBOT.md`. Bugbot keeps its name, and `cursor review` and `bugbot run` still start a review. [Bugbot](https://docs.grok.com/build/agents-window/bugbot).
+
+The terminal app is the exception. It reads its rules, skills, and hooks from `.grok/`, so a team that uses both needs to check both.
+
+**Mentions are less tidy.** The announcement says `@Build` replaces `@Cursor` in Slack, GitHub, Linear, and Jira from December 7. When I checked the docs on December 30, the Slack page used `@Build`, while the GitHub and Jira instructions still showed `@cursor`. Test the mention in your own workspace before you rewrite an onboarding page.
+
+**Plans changed too.** Grok Build is now part of The X Subscription, which has one weekly usage pool for Composer 2.5 and the Grok models. Claude, GPT, and Gemini are outside that pool: Premium plans and above can use them at API list price. Existing Pro, Pro+, Ultra, and Teams plans continue as legacy plans, and Max Mode exists only on the older request-based ones. [Plans and pricing](https://docs.grok.com/build/agents-window/models-and-pricing).
+
+The chapters on this site still say Cursor where they describe work I did in Cursor. The links now go to the new documentation.

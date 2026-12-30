@@ -24,18 +24,15 @@ afterEach(() => {
 });
 
 describe("Useful tool outputs", () => {
-  it("makes the pricing offer visible beside the Mistral estimate", async () => {
+  it("shows the registry check date and no expired promotional label", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date("2026-10-07T12:00:00Z"));
-    // QuickEstimate resolves pricing labels at import, so load it after freezing the date.
-    vi.resetModules();
-    const { QuickEstimate: DatedQuickEstimate } = await import("../QuickEstimate");
-    render(<DatedQuickEstimate />);
-    expect(screen.getByText(/50% launch offer; calendar interpretation: Oct 6–19 inclusive/)).toBeVisible();
-    expect(screen.getByText(/Mistral checked separately 2026-10-07/)).toBeVisible();
+    vi.setSystemTime(new Date("2026-12-30T12:00:00Z"));
+    render(<QuickEstimate />);
+    expect(screen.queryByText(/Introductory pricing/)).toBeNull();
+    expect(screen.getByText(/Full registry checked 2026-12-30/)).toBeVisible();
   });
 
-  it("shows Mistral's preview profile and clearly labelled scripted example", async () => {
+  it("shows Mistral's profile and clearly labelled scripted example", async () => {
     const user = userEvent.setup();
     render(<ModelTinder />);
     expect(screen.getByRole("heading", { name: "Mistral Large 4" })).toBeVisible();

@@ -97,19 +97,12 @@ export const MODEL_REGISTRY: ModelSpec[] = [
     id: "mistral-large-4",
     name: "Mistral Large 4",
     provider: "Mistral",
-    inputPer1M: 1.36,
-    outputPer1M: 4.18,
-    promotionalPricing: {
-      inputPer1M: 0.68,
-      outputPer1M: 2.09,
-      startsAt: "2026-10-06",
-      endsAt: "2026-10-19",
-      label: "50% launch offer; calendar interpretation: Oct 6–19 inclusive",
-    },
-    pricingNote: "Public preview API. Standard uncached rates; weights forthcoming as of October 7, 2026. The documented two-week offer is interpreted as Oct 6–19 inclusive.",
+    inputPer1M: 0.7,
+    outputPer1M: 2.1,
+    pricingNote: "Rates since the open-weight release in late October 2026. Cached input is $0.07 per million tokens.",
     tier: "reasoning",
     contextWindowTokens: 1000000,
-    tagline: "The European Preview",
+    tagline: "The European Open-Weight Model",
     emoji: "🌍",
     gradientFrom: "from-orange-600",
     gradientTo: "to-amber-500",
@@ -117,25 +110,25 @@ export const MODEL_REGISTRY: ModelSpec[] = [
     contextBarColor: "bg-orange-500",
     costColor: "text-orange-400",
     why: {
-      coding: "Mistral Large 4 supports function calling and structured output. Compare it on a fixed coding task before adopting this public preview.",
+      coding: "Mistral Large 4 supports function calling and structured output. Compare it on a fixed coding task before adopting it.",
       analysis: "A million-token context can hold broad document inputs; keep the evidence relevant and verify the answer against it.",
       vision: "Multimodal input lets you combine screenshots and text for analysis. Check visual conclusions against the original image.",
       reasoning: "A reasoning-tier candidate with lower token rates than many flagship models; capability and task latency still need local evaluation.",
       multifile: "Large context and tool support make coordinated edits worth testing with external acceptance checks.",
     },
-    whenWrong: "When you need established production behavior or published weights today. API access is in public preview and the weights are still forthcoming.",
+    whenWrong: "When you need established production behavior. The weights are published, but serving a model this size takes a multi-GPU server, and offering it as a service needs a separate Mistral license.",
     traits: [
-      "Public preview with multimodal input",
+      "Open weights under Mistral's own license",
       "1M context, function calling, and structured output",
-      "Announced open weights are forthcoming",
+      "Multimodal input",
     ],
     bestFor: "Evaluating coding, document analysis, and visual workflows against a fixed baseline",
-    worstFor: "Unvalidated production migrations or immediate self-hosting",
+    worstFor: "Unvalidated production migrations",
     latencyBand: "moderate",
     initiativeStyle: "measured",
     scopeDiscipline: "good",
     pickWhen: "You want to evaluate a European multimodal model with tools and broad context",
-    avoidWhen: "You need a proven production default or downloadable weights today",
+    avoidWhen: "You need a proven production default",
     benchmark: {
       correctServerAction: null,
       followedConstraints: null,
@@ -486,8 +479,8 @@ export const MODEL_REGISTRY: ModelSpec[] = [
     id: "gpt-5.6-sol",
     name: "GPT-5.6 Sol",
     provider: "OpenAI",
-    inputPer1M: 4,
-    outputPer1M: 20,
+    inputPer1M: 5,
+    outputPer1M: 30,
     tier: "reasoning",
     contextWindowTokens: 1050000,
     tagline: "The Relentless One",
@@ -515,7 +508,7 @@ export const MODEL_REGISTRY: ModelSpec[] = [
     latencyBand: "moderate",
     initiativeStyle: "autonomous",
     scopeDiscipline: "good",
-    pickWhen: "You need a capable OpenAI model for a complex task at lower token rates than Astra",
+    pickWhen: "Your workflow is already validated on GPT-5.6 Sol; GPT-6.2 Sol lists at well under half the rate",
     avoidWhen: "A cheaper tier can be checked automatically, or the evaluation environment is not hardened against reward hacking",
     benchmark: {
       correctServerAction: false,
@@ -527,7 +520,8 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       thresholdTokens: 272000,
       inputMultiplier: 2,
       outputMultiplier: 1.5
-    }
+    },
+    pricingNote: "Standard rates. The $4/$20 promotion that ran in autumn 2026 has ended."
   },
   {
     id: "claude-fable-5",
@@ -545,15 +539,15 @@ export const MODEL_REGISTRY: ModelSpec[] = [
     contextBarColor: "bg-rose-500",
     costColor: "text-rose-300",
     why: {
-      coding: "Fable 5 supports ambitious coding and long agent workflows. Fable 5.1 is the newer option with cheaper cache reads.",
+      coding: "Fable 5 supports ambitious coding and long agent workflows. Fable 5.2 is the newer option with lower rates and cheaper cache reads.",
       architecture: "Fable is the choice when the model must understand the system, challenge its own assumptions, delegate work, and validate the result across stages.",
       critical: "For high-consequence review, Fable's deeper reasoning and self-checking justify the premium when missed issues would cost more than the tokens.",
       multifile: "Fable can sustain large, asynchronous projects for days, coordinating subagents and checking its own work instead of handing control back at every step.",
       reasoning: "This is the maximum-depth Claude tier: thorough, proactive, and designed for problems earlier models could not finish reliably."
     },
-    whenWrong: "For new deployments, evaluate Fable 5.1 first. Routine implementation usually does not justify the Fable token rates.",
+    whenWrong: "For new deployments, evaluate Fable 5.2 first. Routine implementation usually does not justify the Fable token rates.",
     traits: [
-      "Previous Fable version; Fable 5.1 is now available",
+      "Previous Fable version; Fable 5.2 is now available",
       "Can run complex agent workflows for days",
       "Plans, delegates, writes tests, and validates its own work"
     ],
@@ -707,7 +701,9 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       followedConstraints: null,
       madeUpDocs: null,
       hiddenBugsInRefactor: null
-    }
+    },
+    retired: true,
+    pricingNote: "Superseded by Kimi K3.1 Pro ($2/$10). Moonshot still serves K3 at these rates; kept here for the original scenario examples."
   },
   {
     id: "gpt-5.5",
@@ -849,10 +845,10 @@ export const MODEL_REGISTRY: ModelSpec[] = [
     contextBarColor: "bg-red-500",
     costColor: "text-red-400",
     why: {},
-    whenWrong: "For almost all routine tasks — standard Opus 5.5 or Sonnet 5.5 is enough without Fast-tier pricing.",
+    whenWrong: "For almost all routine tasks — standard Opus 5.6 or Sonnet 5.6 is enough without Fast-tier pricing.",
     traits: [
       "Faster Opus 5.5 output at twice the standard token rate",
-      "Research-preview fast mode on the first-party Claude API only"
+      "Runs on the Claude API; Opus 5.6 fast mode is limited to Google Cloud so far"
     ],
     bestFor: "Rare cases where you need Opus-quality reasoning with minimum latency",
     worstFor: "Default choice — prohibitively expensive for everyday coding",
@@ -860,14 +856,14 @@ export const MODEL_REGISTRY: ModelSpec[] = [
     initiativeStyle: "proactive",
     scopeDiscipline: "good",
     pickWhen: "Latency is critical and you have budget for premium Opus Fast rates",
-    avoidWhen: "A standard Opus 5.5 call or a lighter model can meet the deadline",
+    avoidWhen: "A standard Opus 5.6 call or a lighter model can meet the deadline",
     benchmark: {
       correctServerAction: false,
       followedConstraints: false,
       madeUpDocs: false,
       hiddenBugsInRefactor: false
     },
-    pricingNote: "Fast mode for Opus 5.5 ($8/$40). Fast mode on Opus 5 and Opus 4.8 remains $10/$50."
+    pricingNote: "Fast mode for Opus 5.5 ($8/$40). Opus 5.6 fast mode has the same rate but is not on the first-party Claude API yet."
   },
   {
     id: "gemini-3.8-flash",
@@ -914,7 +910,9 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       startsAt: "2026-09-02",
       endsAt: "2026-12-31",
       label: "Introductory pricing through December 31, 2026"
-    }
+    },
+    retired: true,
+    pricingNote: "Replaced by Gemini Helium in Google's model selection guide. Google still serves 3.8 Flash; kept here for reference only."
   },
   {
     id: "claude-fable-5.1",
@@ -954,7 +952,51 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       followedConstraints: null,
       madeUpDocs: null,
       hiddenBugsInRefactor: null
-    }
+    },
+    retired: true,
+    pricingNote: "Superseded by Claude Fable 5.2 ($8/$40). Anthropic still serves Fable 5.1 at these rates; kept here for reference only."
+  },
+  {
+    id: "claude-fable-5.2",
+    name: "Claude Fable 5.2",
+    provider: "Anthropic",
+    inputPer1M: 8,
+    outputPer1M: 40,
+    tier: "reasoning",
+    contextWindowTokens: 1000000,
+    tagline: "The Long-Task Claude",
+    emoji: "📖",
+    gradientFrom: "from-rose-700",
+    gradientTo: "to-orange-500",
+    accentColor: "text-rose-600",
+    contextBarColor: "bg-rose-500",
+    costColor: "text-rose-300",
+    why: {
+      coding: "Anthropic positions Fable 5.2 for demanding reasoning and long-horizon agentic work, at lower rates than Fable 5.1.",
+      reasoning: "Evaluate Fable 5.2 when a higher-effort Opus 5.6 run still falls short.",
+      architecture: "A candidate for complex migrations with explicit acceptance checks and review checkpoints.",
+      autonomous: "Built for long agent runs; on multistep tasks, tell it to finish the whole task and keep checkpoints in the loop."
+    },
+    whenWrong: "For routine implementation. Anthropic still recommends starting with Opus 5.6 for most coding and knowledge work.",
+    traits: [
+      "1M context and 128K maximum output",
+      "Always-on adaptive thinking; API effort defaults to high",
+      "Cache reads at $0.20 per million tokens"
+    ],
+    bestFor: "Difficult reasoning, migrations, and sustained agent workflows",
+    worstFor: "Routine edits and high-volume short completions",
+    latencyBand: "slow",
+    initiativeStyle: "autonomous",
+    scopeDiscipline: "good",
+    pickWhen: "Your Opus 5.6 evaluation still falls short on a difficult task",
+    avoidWhen: "A less expensive model already passes the same acceptance checks",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    pricingNote: "Standard uncached rates. Cache reads are $0.20 per million tokens; fast mode is $16/$80."
   },
   {
     id: "gpt-6-astra",
@@ -999,7 +1041,9 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       thresholdTokens: 272000,
       inputMultiplier: 2,
       outputMultiplier: 1.5
-    }
+    },
+    retired: true,
+    pricingNote: "Superseded by GPT-6.3 Astra ($8/$40). OpenAI still serves GPT-6 Astra at these rates; kept here for reference only."
   },
   {
     id: "deepseek-v4.1-flash",
@@ -1041,7 +1085,7 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       hiddenBugsInRefactor: null
     },
     retired: false,
-    pricingNote: "Peak, uncached API rates. Off-peak input/output: $0.15/$0.60 per million tokens. API model ID: deepseek-flash."
+    pricingNote: "Peak, uncached API rates. Off-peak input/output: $0.15/$0.60 per million tokens. API model ID: deepseek-flash, currently the December 14 update."
   },
   {
     id: "opus-5.5",
@@ -1060,7 +1104,7 @@ export const MODEL_REGISTRY: ModelSpec[] = [
     costColor: "text-amber-300",
     why: {
       coding: "Anthropic positions Opus 5.5 for long-running agentic coding and now recommends it as the starting point for most workloads.",
-      reasoning: "Thinking is always on and effort defaults to medium; raise the effort before reaching for Fable 5.1.",
+      reasoning: "Thinking is always on and effort defaults to medium; raise the effort before reaching for Fable 5.2.",
       architecture: "A candidate for design review and cross-system changes, with explicit acceptance checks.",
       multifile: "A million-token context and 128K output leave room for broad repository work.",
       critical: "Use it for a consequential review when the evidence matters more than the response time.",
@@ -1084,7 +1128,9 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       followedConstraints: null,
       madeUpDocs: null,
       hiddenBugsInRefactor: null
-    }
+    },
+    retired: true,
+    pricingNote: "Superseded by Claude Opus 5.6 at the same $4/$20. Anthropic still serves Opus 5.5; kept here for reference only."
   },
   {
     id: "sonnet-5.5",
@@ -1126,7 +1172,9 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       followedConstraints: null,
       madeUpDocs: null,
       hiddenBugsInRefactor: null
-    }
+    },
+    retired: true,
+    pricingNote: "Superseded by Claude Sonnet 5.6 at the same $2/$10. Anthropic still serves Sonnet 5.5; kept here for reference only."
   },
   {
     id: "gpt-6.1-sol",
@@ -1173,7 +1221,9 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       thresholdTokens: 272000,
       inputMultiplier: 2,
       outputMultiplier: 1.5
-    }
+    },
+    retired: true,
+    pricingNote: "Superseded by GPT-6.2 Sol at the same $2/$10. OpenAI still serves GPT-6.1 Sol; kept here for reference only."
   },
   {
     id: "gpt-6-luna",
@@ -1195,7 +1245,7 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       targeted: "Half the token rate of GPT-5.6 Luna for a clearly scoped change with a cheap check.",
       vision: "Accepts images alongside text, so a screenshot can travel with the task."
     },
-    whenWrong: "When the task needs strategy or a long autonomous loop. Escalate to GPT-6.1 Sol once the evidence becomes ambiguous.",
+    whenWrong: "When the task needs strategy or a long autonomous loop. Escalate to GPT-6.2 Sol once the evidence becomes ambiguous.",
     traits: [
       "1.05M context and 128K maximum output",
       "Reasoning effort from none through max",
@@ -1260,7 +1310,585 @@ export const MODEL_REGISTRY: ModelSpec[] = [
       madeUpDocs: null,
       hiddenBugsInRefactor: null
     },
-    pricingNote: "Z.ai API list rates; cached input is $0.26 per million tokens. GLM-5.3-Flash is a separate multimodal model at $0.15/$0.50."
+    retired: true,
+    pricingNote: "Superseded by GLM-5.4 at the same $1.40/$4.40. Z.ai still lists GLM-5.3; kept here for reference only."
+  },
+  {
+    id: "haiku-5.5",
+    name: "Claude Haiku 5.5",
+    provider: "Anthropic",
+    inputPer1M: 0.1,
+    outputPer1M: 0.5,
+    tier: "fast",
+    contextWindowTokens: 1000000,
+    tagline: "The High-Volume Claude",
+    emoji: "🌸",
+    gradientFrom: "from-rose-600",
+    gradientTo: "to-pink-500",
+    accentColor: "text-rose-600",
+    contextBarColor: "bg-pink-500",
+    costColor: "text-emerald-600",
+    why: {
+      coding: "Anthropic pitches Haiku 5.5 as a fast subagent next to Opus 5.6 or Sonnet 5.6, not as the main model for complex agentic coding.",
+      analysis: "Built for summaries, extraction, classification, and routing, where volume and latency matter more than depth.",
+      speed: "Anthropic's fastest current model, and the first Haiku with an effort setting; it defaults to medium.",
+      cost: "Prompts up to 100K tokens cost $0.10 / $0.50 per million tokens. Above that, every token costs five times as much."
+    },
+    whenWrong: "For complex agentic coding or long reasoning. Anthropic points that work to its larger Sonnet and Opus models.",
+    traits: [
+      "1M context and 128K maximum output",
+      "Adaptive thinking; effort defaults to medium",
+      "5× rates on prompts over 100K tokens"
+    ],
+    bestFor: "High-volume classification, extraction, summaries, and subagent work",
+    worstFor: "Complex agentic coding and architecture decisions",
+    latencyBand: "instant",
+    initiativeStyle: "measured",
+    scopeDiscipline: "good",
+    pickWhen: "You run many short, well-defined requests and latency or cost compounds",
+    avoidWhen: "The task needs sustained reasoning, or the prompt routinely exceeds 100K tokens",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    longContextPricing: {
+      thresholdTokens: 100000,
+      inputMultiplier: 5,
+      outputMultiplier: 5
+    },
+    pricingNote: "Rates for prompts up to 100K tokens. Longer prompts cost $0.50 / $2.50 per million tokens."
+  },
+  {
+    id: "gemini-4-argon",
+    name: "Gemini 4 Argon",
+    provider: "Google",
+    inputPer1M: 4,
+    outputPer1M: 20,
+    tier: "balanced",
+    contextWindowTokens: 1048576,
+    tagline: "The Everyday Gemini 4",
+    emoji: "💎",
+    gradientFrom: "from-blue-700",
+    gradientTo: "to-sky-500",
+    accentColor: "text-sky-600",
+    contextBarColor: "bg-sky-500",
+    costColor: "text-sky-400",
+    why: {
+      coding: "Google calls Argon the right choice for most software engineering and knowledge work, with lower token spend per turn than Carbon.",
+      vision: "Takes text, image, video, audio, and PDF input with text output.",
+      multifile: "A 1,048,576-token context window, shared between input and output, leaves room for broad repository context.",
+      cost: "Introductory pricing of $2 / $10 runs through November 30, 2026; from December 1 the rate is $4 / $20."
+    },
+    whenWrong: "When the task is mechanical enough for a Flash model, or when you plan a long run past November 30 and price is the deciding factor.",
+    traits: [
+      "1M shared input-and-output context",
+      "65,536-token default output cap",
+      "Paid tier only on the Gemini API"
+    ],
+    bestFor: "Everyday coding, document analysis, and multimodal knowledge work",
+    worstFor: "Cheap high-volume steps that a Flash model already handles",
+    latencyBand: "moderate",
+    initiativeStyle: "measured",
+    scopeDiscipline: "good",
+    pickWhen: "You want Google's current default for most engineering work",
+    avoidWhen: "Gemini 3.8 Flash or another lighter model already passes the same checks",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    promotionalPricing: {
+      inputPer1M: 2,
+      outputPer1M: 10,
+      startsAt: "2026-10-13",
+      endsAt: "2026-11-30",
+      label: "Introductory pricing through November 30, 2026"
+    },
+    retired: true,
+    pricingNote: "Deprecated by Google; existing projects are routed to Gemini 4 Carbon since December 15, 2026. Kept here for reference only."
+  },
+  {
+    id: "gemini-4-carbon",
+    name: "Gemini 4 Carbon",
+    provider: "Google",
+    inputPer1M: 4,
+    outputPer1M: 20,
+    tier: "reasoning",
+    contextWindowTokens: 1048576,
+    tagline: "The Deep-Reasoning Gemini",
+    emoji: "💎",
+    gradientFrom: "from-slate-800",
+    gradientTo: "to-blue-600",
+    accentColor: "text-blue-700",
+    contextBarColor: "bg-blue-700",
+    costColor: "text-blue-300",
+    why: {
+      coding: "Google positions Carbon for complex, multi-step coding and debugging, using more tokens than Neon to reason and verify.",
+      reasoning: "Google's strongest Gemini model, built for tasks that test the limits of a model's intelligence.",
+      architecture: "A candidate for architectural redesigns and cross-subsystem investigations, with explicit acceptance checks.",
+      autonomous: "Designed for long-horizon agent work; Google's own guidance hands the implementation to Helium."
+    },
+    whenWrong: "For most everyday engineering work. Google suggests escalating to Carbon when Neon gets stuck, and Carbon costs more per token and per task.",
+    traits: [
+      "Google's most expensive tier, with more thinking tokens per turn",
+      "1M shared input-and-output context",
+      "Default thinking level medium"
+    ],
+    bestFor: "Hard multi-step coding, debugging, and research",
+    worstFor: "Routine edits where Neon or Helium already passes",
+    latencyBand: "slow",
+    initiativeStyle: "autonomous",
+    scopeDiscipline: "good",
+    pickWhen: "A Neon run at high effort still falls short on a genuinely hard task",
+    avoidWhen: "Neon passes the same acceptance checks with fewer tokens",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    }
+  },
+  {
+    id: "kimi-k3.1-pro",
+    name: "Kimi K3.1 Pro",
+    provider: "Moonshot AI",
+    inputPer1M: 2,
+    outputPer1M: 10,
+    tier: "reasoning",
+    contextWindowTokens: 1048576,
+    tagline: "The Open-Weight Marathoner",
+    emoji: "🌙",
+    gradientFrom: "from-violet-700",
+    gradientTo: "to-fuchsia-500",
+    accentColor: "text-violet-700",
+    contextBarColor: "bg-violet-500",
+    costColor: "text-violet-300",
+    why: {
+      coding: "Moonshot's post-trained successor to K3, positioned for long-horizon coding with tools and structured output.",
+      analysis: "A 1M-token context and always-on reasoning suit large document sets and research-heavy analysis.",
+      multifile: "The full context window leaves room for broad codebase analysis and coordinated multi-file changes.",
+      autonomous: "Moonshot positions K3.1 Pro for multi-step agent work; keep acceptance checks outside the model's reach.",
+      reasoning: "Reasoning is always on, with low, high, and max effort; the API defaults to max."
+    },
+    whenWrong: "For narrow, latency-sensitive edits. Reasoning is always on and defaults to max effort, so set a lower effort or use a lighter model for short tasks.",
+    traits: [
+      "Always-on reasoning; effort defaults to max",
+      "1M-token context, cached input at $0.20",
+      "Open weights under Moonshot's own license"
+    ],
+    bestFor: "Long-horizon coding, large codebase analysis, and self-hosted deployments",
+    worstFor: "Tiny, latency-sensitive edits that do not need a reasoning pass",
+    latencyBand: "slow",
+    initiativeStyle: "autonomous",
+    scopeDiscipline: "good",
+    pickWhen: "You want frontier-level open weights, or long-context reasoning at Sonnet-class API rates",
+    avoidWhen: "The task is small enough that always-on reasoning only adds latency and tokens",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    pricingNote: "Standard API rates. Cached input is $0.20 per million tokens; the Highspeed variant costs $4 / $20."
+  },
+  {
+    id: "opus-5.6",
+    name: "Claude Opus 5.6",
+    provider: "Anthropic",
+    inputPer1M: 4,
+    outputPer1M: 20,
+    tier: "reasoning",
+    contextWindowTokens: 1000000,
+    tagline: "The Default Flagship",
+    emoji: "🧠",
+    gradientFrom: "from-amber-700",
+    gradientTo: "to-yellow-500",
+    accentColor: "text-amber-700",
+    contextBarColor: "bg-amber-500",
+    costColor: "text-amber-300",
+    why: {
+      coding: "Anthropic builds Opus 5.6 for long-running agentic coding and knowledge work, at Opus 5.5's price.",
+      reasoning: "Thinking is always on and effort defaults to medium; raise the effort before reaching for Fable 5.2.",
+      architecture: "A candidate for design review and cross-system changes, with explicit acceptance checks.",
+      multifile: "A million-token context and 128K output leave room for broad repository work.",
+      vision: "Anthropic reports its largest gains over Opus 5.5 in vision and spatial work, including dense charts and front-end layouts.",
+      critical: "Use it for a consequential review when the evidence matters more than the response time.",
+      autonomous: "Built for sustained tool use; keep checkpoints in the loop until you have local results."
+    },
+    whenWrong: "When a cheaper model already passes your checks, or when your organization cannot accept 30-day data retention and is not eligible for an exception.",
+    traits: [
+      "1M context and 128K maximum output",
+      "Always-on adaptive thinking; default effort medium",
+      "Cache reads at $0.20 per million tokens"
+    ],
+    bestFor: "Agentic coding, code review, and demanding knowledge work",
+    worstFor: "Routine edits and high-volume short completions",
+    latencyBand: "moderate",
+    initiativeStyle: "autonomous",
+    scopeDiscipline: "good",
+    pickWhen: "You want the current Opus for difficult coding or review",
+    avoidWhen: "Sonnet 5.6 or a lighter model already passes the same acceptance checks",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    }
+  },
+  {
+    id: "sonnet-5.6",
+    name: "Claude Sonnet 5.6",
+    provider: "Anthropic",
+    inputPer1M: 2,
+    outputPer1M: 10,
+    tier: "balanced",
+    contextWindowTokens: 1000000,
+    tagline: "The Faster Complement",
+    emoji: "✨",
+    gradientFrom: "from-violet-600",
+    gradientTo: "to-purple-500",
+    accentColor: "text-violet-600",
+    contextBarColor: "bg-blue-500",
+    costColor: "text-blue-400",
+    why: {
+      coding: "Anthropic positions Sonnet 5.6 for well-scoped coding and agent work, with the best mix of speed and intelligence in its lineup.",
+      multifile: "A million-token context at Sonnet's usual list price suits normal cross-file implementation.",
+      writing: "Positioned for documents and everyday knowledge work as well as code.",
+      analysis: "A balanced option for research and review before escalating to Opus 5.6.",
+      autonomous: "Anthropic reports gains over Sonnet 5.5 on most of its agentic benchmarks; verify on your own harness."
+    },
+    whenWrong: "When your integration switches thinking off or edits earlier turns. Both worked on Sonnet 5.5 and return an error by default here.",
+    traits: [
+      "1M context and 128K maximum output",
+      "Always-on adaptive thinking; default effort medium",
+      "Same $2 / $10 list price as Sonnet 5 and 5.5"
+    ],
+    bestFor: "Everyday implementation, bug fixes, and document work",
+    worstFor: "Unverified drop-in upgrades from Sonnet 5 or 5.5",
+    latencyBand: "fast",
+    initiativeStyle: "proactive",
+    scopeDiscipline: "good",
+    pickWhen: "You want the current Sonnet for daily work and have checked the migration notes",
+    avoidWhen: "The step is mechanical enough for Haiku or Luna, or hard enough to justify Opus 5.6",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    }
+  },
+  {
+    id: "gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    provider: "OpenAI",
+    inputPer1M: 8,
+    outputPer1M: 40,
+    tier: "reasoning",
+    contextWindowTokens: 1050000,
+    tagline: "The End-to-End Reasoner",
+    emoji: "🌌",
+    gradientFrom: "from-amber-600",
+    gradientTo: "to-orange-500",
+    accentColor: "text-orange-600",
+    contextBarColor: "bg-amber-500",
+    costColor: "text-amber-300",
+    why: {
+      coding: "OpenAI's flagship for the hardest projects, including complex coding that has to follow existing project conventions.",
+      reasoning: "A candidate when a task needs sustained reasoning across tools, evidence, and changing requirements.",
+      architecture: "Use explicit acceptance checks to evaluate Astra on difficult cross-system work.",
+      vision: "Takes text, image, and audio input, and can inspect recordings through a video tool in the Responses API.",
+      autonomous: "Persistent reasoning, in beta, lets it work toward a goal for up to 24 hours per turn; keep external checks in place."
+    },
+    whenWrong: "When Luna, Terra, or Sol passes your checks at a lower cost. Access and supported tools depend on your platform.",
+    traits: [
+      "1.05M context and 128K maximum output",
+      "Text, image, and audio input; text output",
+      "API reasoning effort: low through max"
+    ],
+    bestFor: "Difficult coding, research, visual design, and document workflows",
+    worstFor: "Cheap, repeatable tasks with simple success checks",
+    latencyBand: "slow",
+    initiativeStyle: "autonomous",
+    scopeDiscipline: "good",
+    pickWhen: "The task has resisted lighter models and needs reasoning across multiple tools",
+    avoidWhen: "You need predictable low latency or the lowest token bill",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    longContextPricing: {
+      thresholdTokens: 272000,
+      inputMultiplier: 2,
+      outputMultiplier: 1.5
+    }
+  },
+  {
+    id: "gpt-6.2-sol",
+    name: "GPT-6.2 Sol",
+    provider: "OpenAI",
+    inputPer1M: 2,
+    outputPer1M: 10,
+    tier: "reasoning",
+    contextWindowTokens: 1050000,
+    tagline: "The Go-To Middle",
+    emoji: "☀️",
+    gradientFrom: "from-amber-600",
+    gradientTo: "to-orange-500",
+    accentColor: "text-orange-600",
+    contextBarColor: "bg-amber-500",
+    costColor: "text-amber-300",
+    why: {
+      coding: "OpenAI calls GPT-6.2 Sol its go-to model for everyday work, from coding to agents, at a quarter of Astra's standard token rates.",
+      autonomous: "Supports computer use and beta multi-agent runs through the Responses API.",
+      multifile: "A 1.05M-token context covers a broad repository slice; requests above 272K input cost more.",
+      reasoning: "Always reasons: the API rejects requests that set effort to none.",
+      architecture: "A lower-cost candidate for planning before you decide a task needs Astra."
+    },
+    whenWrong: "When your harness depends on Chat Completions tool calls or a no-reasoning mode. Tool calling requires the Responses API, and effort cannot be set to none.",
+    traits: [
+      "1.05M context and 128K maximum output",
+      "Text and image input; reasoning cannot be switched off",
+      "Cached input at $0.10 per million tokens"
+    ],
+    bestFor: "Complex coding, computer use, and agent work below Astra pricing",
+    worstFor: "Cheap, high-volume steps that GPT-6 Luna can finish",
+    latencyBand: "moderate",
+    initiativeStyle: "autonomous",
+    scopeDiscipline: "good",
+    pickWhen: "You want OpenAI's current middle tier for a complex task and can verify the result",
+    avoidWhen: "A narrow step passes on Luna, or the task has already defeated Sol and needs Astra",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    longContextPricing: {
+      thresholdTokens: 272000,
+      inputMultiplier: 2,
+      outputMultiplier: 1.5
+    }
+  },
+  {
+    id: "gpt-6.1-terra",
+    name: "GPT-6.1 Terra",
+    provider: "OpenAI",
+    inputPer1M: 1,
+    outputPer1M: 5,
+    tier: "balanced",
+    contextWindowTokens: 1050000,
+    tagline: "The Quick Eye",
+    emoji: "🌍",
+    gradientFrom: "from-emerald-700",
+    gradientTo: "to-cyan-500",
+    accentColor: "text-emerald-600",
+    contextBarColor: "bg-emerald-500",
+    costColor: "text-emerald-300",
+    why: {
+      coding: "Half or less of GPT-5.6 Terra's token rates makes it a candidate for everyday implementation; OpenAI's own pitch centers on visual work and writing.",
+      vision: "OpenAI positions it for visual reasoning: technical drawings, product photos, and application screens.",
+      writing: "Pitched for clear, natural drafting and revision.",
+      multifile: "A 1.05M-token context covers normal multi-file work; requests above 272K input cost more.",
+      analysis: "A lower-cost option for reading documents and screenshots before you escalate to Sol."
+    },
+    whenWrong: "When the problem keeps branching. OpenAI points complex coding and agents at scale to GPT-6.2 Sol.",
+    traits: [
+      "1.05M context and 128K maximum output",
+      "Reasoning effort from none through max; medium by default",
+      "Tool calling requires the Responses API"
+    ],
+    bestFor: "Everyday implementation, screenshot-driven work, computer use, and drafting",
+    worstFor: "Hard architecture and long investigations where Sol or Astra earns its rate",
+    latencyBand: "fast",
+    initiativeStyle: "proactive",
+    scopeDiscipline: "good",
+    pickWhen: "You want a cheaper daily driver than Sol and the result is easy to check",
+    avoidWhen: "The step is trivial enough for Luna, or has already defeated a balanced model",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    longContextPricing: {
+      thresholdTokens: 272000,
+      inputMultiplier: 2,
+      outputMultiplier: 1.5
+    }
+  },
+  {
+    id: "gemini-4-neon",
+    name: "Gemini 4 Neon",
+    provider: "Google",
+    inputPer1M: 3,
+    outputPer1M: 15,
+    tier: "balanced",
+    contextWindowTokens: 1048576,
+    tagline: "The Interactive Gemini",
+    emoji: "💎",
+    gradientFrom: "from-blue-700",
+    gradientTo: "to-sky-500",
+    accentColor: "text-sky-600",
+    contextBarColor: "bg-sky-500",
+    costColor: "text-sky-400",
+    why: {
+      coding: "Google positions Neon for complex, interactive software engineering where someone is waiting on the response.",
+      vision: "Takes text, image, video, audio, and document input with text output.",
+      multifile: "Google recommends it for multi-file refactoring and repository-wide debugging, with a 1M shared context.",
+      analysis: "Suited to dense knowledge work that needs more reasoning than Helium.",
+      reasoning: "Deeper reasoning than Helium, with fewer output tokens than Carbon."
+    },
+    whenWrong: "When Helium already passes at half the rate, or when a long background run justifies Carbon.",
+    traits: [
+      "1M shared input-and-output context",
+      "Thinking levels low to xhigh; high by default",
+      "Paid tier only on the Gemini API"
+    ],
+    bestFor: "Multi-file coding, debugging, and multimodal knowledge work",
+    worstFor: "Cheap high-volume steps that Helium or a fast model already handles",
+    latencyBand: "moderate",
+    initiativeStyle: "measured",
+    scopeDiscipline: "good",
+    pickWhen: "You want Google's middle tier for complex work with a developer in the loop",
+    avoidWhen: "Gemini Helium or another lighter model already passes the same checks",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    }
+  },
+  {
+    id: "gemini-helium",
+    name: "Gemini Helium",
+    provider: "Google",
+    inputPer1M: 1.5,
+    outputPer1M: 7.5,
+    tier: "fast",
+    contextWindowTokens: 1048576,
+    tagline: "The Multimodal Workhorse",
+    emoji: "💎",
+    gradientFrom: "from-blue-600",
+    gradientTo: "to-cyan-500",
+    accentColor: "text-cyan-600",
+    contextBarColor: "bg-yellow-500",
+    costColor: "text-yellow-400",
+    why: {
+      coding: "Google positions Helium for complex everyday tasks, parallel subagents, and coding at half of Neon's token rates.",
+      vision: "Supports text, images, audio, video, and document input with text output.",
+      multifile: "A million-token context, shared between input and output, leaves room for a broad set of files and tool results.",
+      speed: "The minimal thinking level gives lower-latency turns; the default is high."
+    },
+    whenWrong: "When your own evaluation needs more reasoning depth, or you need generated audio or images from the model itself.",
+    traits: [
+      "Text, image, audio, video, and document input",
+      "Thinking levels: minimal through xhigh; high by default",
+      "Free and paid API tiers"
+    ],
+    bestFor: "Coding agents, subagents, and analysis across documents, screenshots, audio, and video",
+    worstFor: "Tasks requiring direct audio or image generation",
+    latencyBand: "fast",
+    initiativeStyle: "proactive",
+    scopeDiscipline: "good",
+    pickWhen: "You want multimodal input and tool use below balanced-tier rates",
+    avoidWhen: "A small text-only task is cheaper on Luna or Haiku, or your checks justify a heavier reasoning model",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    pricingNote: "Standard paid-tier rates; cached input is $0.075 per million tokens. API model ID: gemini-helium."
+  },
+  {
+    id: "glm-5.4",
+    name: "GLM-5.4",
+    provider: "Z.ai",
+    inputPer1M: 1.4,
+    outputPer1M: 4.4,
+    tier: "reasoning",
+    contextWindowTokens: 1000000,
+    tagline: "The Open-Weight Coder",
+    emoji: "🧩",
+    gradientFrom: "from-sky-700",
+    gradientTo: "to-teal-500",
+    accentColor: "text-sky-700",
+    contextBarColor: "bg-sky-500",
+    costColor: "text-sky-300",
+    why: {
+      coding: "Z.ai's flagship, built for coding that reaches into video, games, and 3D work as well as ordinary software.",
+      reasoning: "It always reasons; Z.ai recommends max effort.",
+      vision: "Accepts images, video, and files, unlike the text-only GLM-5.3 it follows.",
+      multifile: "A million-token context and 128K output give it room for repository-scale tasks.",
+      autonomous: "Available through the Z.ai API and coding plan for agent harnesses; verify tool behavior on your own tasks."
+    },
+    whenWrong: "When you need a short, bounded answer. Z.ai warns that the model can fall into very long thinking loops.",
+    traits: [
+      "Always-on reasoning; max effort recommended",
+      "Text, image, video, and file input; 1M context",
+      "Open weights published on Hugging Face"
+    ],
+    bestFor: "Cost-sensitive coding agents and teams that want inspectable weights",
+    worstFor: "Tiny edits that do not need a reasoning pass",
+    latencyBand: "moderate",
+    initiativeStyle: "measured",
+    scopeDiscipline: "good",
+    pickWhen: "You want an open-weight coding model at well under Sonnet-class output rates",
+    avoidWhen: "Your workflow has not been tested with always-on reasoning and an output limit",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    pricingNote: "Z.ai API list rates; cached input is $0.26 per million tokens. GLM-5.3-Flash is a separate, cheaper model at $0.15/$0.50."
+  },
+  {
+    id: "kimi-k3.2-flash",
+    name: "Kimi K3.2 Flash",
+    provider: "Moonshot AI",
+    inputPer1M: 0.3,
+    outputPer1M: 1.2,
+    tier: "fast",
+    contextWindowTokens: 1048576,
+    tagline: "The Budget Marathoner",
+    emoji: "🌙",
+    gradientFrom: "from-violet-700",
+    gradientTo: "to-fuchsia-500",
+    accentColor: "text-violet-700",
+    contextBarColor: "bg-violet-500",
+    costColor: "text-violet-300",
+    why: {
+      coding: "Moonshot's first Flash model, for high-volume everyday work next to K3.1 Pro.",
+      vision: "Accepts images and video alongside text.",
+      analysis: "Flat pricing across a 1M-token context keeps large inputs cheap.",
+      cost: "$0.30 / $1.20 per million tokens, with cached input at $0.006."
+    },
+    whenWrong: "When you leave the defaults alone. Effort defaults to max, where Moonshot says the model overthinks; set low to high for everyday work.",
+    traits: [
+      "Always-on reasoning; effort low through max",
+      "1M-token context at a flat rate",
+      "Cached input at $0.006 per million tokens"
+    ],
+    bestFor: "High-volume coding steps, summaries, and long-context reading with checkable output",
+    worstFor: "Complex planning and code review, which Moonshot leaves to K3.1 Pro",
+    latencyBand: "fast",
+    initiativeStyle: "proactive",
+    scopeDiscipline: "drifts",
+    pickWhen: "You want a cheap long-context worker and can set the effort and the file boundaries",
+    avoidWhen: "The agent must stay strictly inside its assigned files; Moonshot warns it may look beyond them",
+    benchmark: {
+      correctServerAction: null,
+      followedConstraints: null,
+      madeUpDocs: null,
+      hiddenBugsInRefactor: null
+    },
+    pricingNote: "Standard API rates. Published weights were announced but not yet available on December 30, 2026."
   }
 ];
 
@@ -1270,16 +1898,21 @@ export const MODEL_REGISTRY: ModelSpec[] = [
 
 export const CURRENT_MODEL_IDS = [
   "mistral-large-4",
-  "gemini-3.8-flash",
-  "claude-fable-5.1",
-  "opus-5.5",
-  "sonnet-5.5",
-  "gpt-6-astra",
-  "gpt-6.1-sol",
+  "gemini-helium",
+  "claude-fable-5.2",
+  "opus-5.6",
+  "sonnet-5.6",
+  "gpt-6.3-astra",
+  "gpt-6.2-sol",
+  "gpt-6.1-terra",
   "gpt-6-luna",
   "deepseek-v4.1-flash",
-  "glm-5.3",
-  "kimi-k3",
+  "glm-5.4",
+  "kimi-k3.1-pro",
+  "kimi-k3.2-flash",
+  "gemini-4-carbon",
+  "gemini-4-neon",
+  "haiku-5.5",
 ] as const;
 
 export const MODEL_BY_ID: Record<string, ModelSpec> = Object.fromEntries(
@@ -1369,32 +2002,35 @@ export function getMixerModels(asOf: Date | string = new Date()) {
 
 // ---------------------------------------------------------------------------
 // Pricing metadata — single source of truth for data attribution
-// Prices checked against official provider sources on 2026-10-05
+// Prices checked against official provider sources on 2026-12-30
 // ---------------------------------------------------------------------------
 
 export const PRICING_META = {
-  verifiedDate: "2026-10-05", // Full registry cross-check against provider API pages and current product docs
+  verifiedDate: "2026-12-30", // Full registry cross-check against provider API pages and current product docs
   source: "Official API pricing pages",
   notes: [
     "Standard uncached text-token estimates. Excludes cache writes/reads, tool fees, taxes, and platform-specific charges. Reasoning tokens count as output.",
-    "Mistral Large 4 checked separately on 2026-10-07: public preview, $1.36/$4.18 standard input/output; $0.68/$2.09 launch rates. The two-week offer is interpreted as October 6–19 inclusive. Other models retain the full-registry verification date above.",
-    "Claude Opus 5.5 is $4/$20 and Sonnet 5.5 is $2/$10. Opus 5 and Opus 4.8 remain available at $5/$25 and appear only in historical examples. Opus 5.5 fast mode is $8/$40.",
-    "GPT-6.1 Sol is $2/$10 and GPT-6 Luna is $0.10/$0.50. GPT-5.6 Luna, Terra, and Sol remain $0.20/$1.20, $2/$12, and $4/$20; OpenAI calls the Sol rate promotional through at least November 21, 2026.",
-    "GLM-5.3 uses Z.ai API list rates ($1.40/$4.40). GLM-5.3-Flash ($0.15/$0.50) is not in the calculators.",
-    "Gemini 3.8 Flash is $0.75/$3.75 through December 31, 2026, then $1.50/$7.50. Google API rates are used; Cursor currently lists a different output rate.",
+    "Mistral Large 4 is $0.70/$2.10. Mistral 5 Flash ($0.21/$0.60) and Mistral 5 Nano ($0.105/$0.30) are in public preview and not in the calculators.",
+    "Claude Fable 5.2 is $8/$40 (fast mode $16/$80).",
+    "Claude Haiku 5.5 is $0.10/$0.50 for prompts up to 100K tokens and 5× that above; the calculators apply the higher rate to the whole request.",
+    "Claude Opus 5.6 is $4/$20 and Sonnet 5.6 is $2/$10, the same rates as the 5.5 models they replace. Opus 5 and Opus 4.8 remain available at $5/$25 and appear only in historical examples. The fast-mode entry is Opus 5.5 at $8/$40.",
+    "GPT-6.3 Astra is $8/$40, GPT-6.2 Sol $2/$10, GPT-6.1 Terra $1/$5, and GPT-6 Luna $0.10/$0.50. GPT-5.6 Luna and Terra remain $0.20/$1.20 and $2/$12; GPT-5.6 Sol is back at $5/$30 after its promotion.",
+    "Kimi K3.1 Pro is $2/$10 and Kimi K3.2 Flash $0.30/$1.20. Kimi K3 ($3/$15) appears only in historical examples.",
+    "GLM-5.4 uses Z.ai API list rates ($1.40/$4.40), the same as GLM-5.3. GLM-5.3-Flash ($0.15/$0.50) is not in the calculators.",
+    "Gemini 4 Carbon is $4/$20, Gemini 4 Neon $3/$15, and Gemini Helium $1.50/$7.50. None has a long-context surcharge.",
     "DeepSeek-V4.1-Flash estimates use peak uncached rates ($0.30/$1.20). Off-peak rates are half. Retired V4-Flash rates are historical only.",
     "OpenAI requests above 272K input tokens use 2× input and 1.5× output rates. Gemini 3.1 Pro applies those multipliers above 200K.",
-    "Context windows describe provider API capacity, not a universal Cursor default. Availability and limits vary by platform.",
+    "Context windows describe provider API capacity, not a universal editor default. Availability and limits vary by platform.",
   ],
   urls: {
     Mistral: "https://docs.mistral.ai/inference/pricing",
     Anthropic: "https://platform.claude.com/docs/en/about-claude/pricing",
     OpenAI: "https://developers.openai.com/api/docs/pricing",
-    Google: "https://ai.google.dev/gemini-api/docs/pricing",
+    Google: "https://aistudio.google.com/docs/pricing",
     DeepSeek: "https://api-docs.deepseek.com/quick_start/pricing/",
-    "Moonshot AI": "https://platform.kimi.ai/",
+    "Moonshot AI": "https://platform.kimi.ai/docs/pricing/chat",
     "Z.ai": "https://docs.z.ai/guides/overview/pricing",
-    Cursor: "https://cursor.com/docs/models-and-pricing",
+    Cursor: "https://docs.grok.com/build/agents-window/models-and-pricing",
   },
 } as const;
 
@@ -1407,7 +2043,6 @@ export function getCostCalculatorModels(asOf: Date | string = new Date()) {
     "gpt-5.6-terra",
     "sonnet-5",
     "composer-2.5",
-    "kimi-k3",
     "gpt-5.6-sol",
     "claude-fable-5",
   ];
@@ -1433,7 +2068,6 @@ export function getContextWindowModels() {
     "gpt-5.6-terra",
     "gpt-5.6-luna",
     "claude-fable-5",
-    "kimi-k3",
     "gemini-flash",
     "sonnet-5",
   ];
@@ -1454,7 +2088,6 @@ export function getPickerModels() {
     "gpt-5.6-terra",
     "gpt-5.6-sol",
     "claude-fable-5",
-    "kimi-k3",
   ];
   return [...new Set([...CURRENT_MODEL_IDS, ...ids])].map((id) => {
     const m = MODEL_BY_ID[id];
@@ -1568,7 +2201,6 @@ export function getTinderModels() {
   const ids = [
     "gemini-flash",
     "sonnet-5",
-    "kimi-k3",
     "composer-2.5",
     "gpt-5.6-luna",
     "gpt-5.6-terra",
@@ -1608,7 +2240,7 @@ export const BENCHMARK_CHECKS: BenchmarkCheck[] = [
 
 /** Models shown as columns in DevBenchmark */
 export function getDevBenchmarkColumns() {
-  const ids = ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol", "claude-fable-5", "kimi-k3"];
+  const ids = ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol", "claude-fable-5"];
   return [...new Set([...CURRENT_MODEL_IDS, ...ids])].map((id) => {
     const m = MODEL_BY_ID[id];
     return {
