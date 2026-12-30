@@ -24,10 +24,13 @@ afterEach(() => {
 });
 
 describe("Useful tool outputs", () => {
-  it("makes the pricing offer visible beside the Mistral estimate", () => {
+  it("makes the pricing offer visible beside the Mistral estimate", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-10-07T12:00:00Z"));
-    render(<QuickEstimate />);
+    // QuickEstimate resolves pricing labels at import, so load it after freezing the date.
+    vi.resetModules();
+    const { QuickEstimate: DatedQuickEstimate } = await import("../QuickEstimate");
+    render(<DatedQuickEstimate />);
     expect(screen.getByText(/50% launch offer; calendar interpretation: Oct 6–19 inclusive/)).toBeVisible();
     expect(screen.getByText(/Mistral checked separately 2026-10-07/)).toBeVisible();
   });
