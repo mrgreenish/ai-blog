@@ -46,10 +46,10 @@ describe("time-dependent model pricing", () => {
   });
 
   it("applies OpenAI long-context rates only above 272K input tokens", () => {
-    expect(estimateModelCost("gpt-6-astra", 272_000, 10_000)).toBeCloseTo(3.22);
-    expect(estimateModelCost("gpt-6-astra", 272_001, 10_000)).toBeCloseTo(6.19002);
-    expect(estimateModelCost("gpt-6.1-sol", 272_000, 10_000)).toBeCloseTo(0.644);
-    expect(estimateModelCost("gpt-6.1-sol", 272_001, 10_000)).toBeCloseTo(1.238004);
+    expect(estimateModelCost("gpt-6.3-astra", 272_000, 10_000)).toBeCloseTo(2.576);
+    expect(estimateModelCost("gpt-6.3-astra", 272_001, 10_000)).toBeCloseTo(4.952016);
+    expect(estimateModelCost("gpt-6.2-sol", 272_000, 10_000)).toBeCloseTo(0.644);
+    expect(estimateModelCost("gpt-6.2-sol", 272_001, 10_000)).toBeCloseTo(1.238004);
   });
 
   it("prices Opus fast mode at the Opus 5.5 rate", () => {
@@ -118,9 +118,7 @@ describe("Gemini 4 introductory pricing", () => {
   it.each([
     ["gemini-4-argon", "2026-10-12", 4, 20, false],
     ["gemini-4-argon", "2026-10-13", 2, 10, true],
-    ["gemini-4-carbon", "2026-11-09", 4, 20, false],
-    ["gemini-4-carbon", "2026-11-10", 2, 10, true],
-    ["gemini-4-carbon", "2026-11-30", 2, 10, true],
+    ["gemini-4-argon", "2026-11-30", 2, 10, true],
     ["gemini-4-argon", "2026-12-01", 4, 20, false],
   ] as const)("resolves %s on %s", (id, date, input, output, promotional) => {
     expect(getEffectiveModelPricing(MODEL_BY_ID[id], date)).toMatchObject({
@@ -148,25 +146,56 @@ describe("superseded Fable 5.1", () => {
   });
 });
 
+describe("models superseded in December 2026", () => {
+  const replacements = [
+    ["opus-5.5", "opus-5.6"],
+    ["sonnet-5.5", "sonnet-5.6"],
+    ["gpt-6-astra", "gpt-6.3-astra"],
+    ["gpt-6.1-sol", "gpt-6.2-sol"],
+    ["gemini-4-argon", "gemini-4-neon"],
+    ["gemini-3.8-flash", "gemini-helium"],
+    ["glm-5.3", "glm-5.4"],
+  ];
+
+  it.each(replacements)("replaces %s with %s on every current surface", (older, current) => {
+    expect(MODEL_BY_ID[older].retired).toBe(true);
+    for (const models of [
+      getMixerModels(),
+      getCostCalculatorModels(),
+      getPickerModels(),
+      getPickerModelsV2(),
+      getFailureGalleryModels(),
+      getTinderModels(),
+      getDevBenchmarkColumns(),
+    ]) {
+      const ids = models.map((model) => model.id);
+      expect(ids).not.toContain(older);
+      expect(ids).toContain(current);
+    }
+  });
+});
+
 describe("current frontier model registry", () => {
   const expected = [
     { id: "mistral-large-4", input: 0.7, output: 2.1, tier: "reasoning", context: 1_000_000 },
-    { id: "gemini-3.8-flash", input: 1.5, output: 7.5, tier: "fast", context: 1_048_576 },
+    { id: "gemini-helium", input: 1.5, output: 7.5, tier: "fast", context: 1_048_576 },
     { id: "deepseek-v4.1-flash", input: 0.3, output: 1.2, tier: "fast", context: 1_000_000 },
-    { id: "gpt-6-astra", input: 10, output: 50, tier: "reasoning", context: 1_050_000 },
+    { id: "gpt-6.3-astra", input: 8, output: 40, tier: "reasoning", context: 1_050_000 },
     { id: "claude-fable-5.2", input: 8, output: 40, tier: "reasoning", context: 1_000_000 },
     { id: "gpt-5.6-luna", input: 0.2, output: 1.2, tier: "fast", context: 1_050_000 },
     { id: "gpt-5.6-terra", input: 2, output: 12, tier: "balanced", context: 1_050_000 },
-    { id: "gpt-5.6-sol", input: 4, output: 20, tier: "reasoning", context: 1_050_000 },
+    { id: "gpt-5.6-sol", input: 5, output: 30, tier: "reasoning", context: 1_050_000 },
     { id: "claude-fable-5", input: 10, output: 50, tier: "reasoning", context: 1_000_000 },
-    { id: "opus-5.5", input: 4, output: 20, tier: "reasoning", context: 1_000_000 },
-    { id: "sonnet-5.5", input: 2, output: 10, tier: "balanced", context: 1_000_000 },
-    { id: "gpt-6.1-sol", input: 2, output: 10, tier: "reasoning", context: 1_050_000 },
+    { id: "opus-5.6", input: 4, output: 20, tier: "reasoning", context: 1_000_000 },
+    { id: "sonnet-5.6", input: 2, output: 10, tier: "balanced", context: 1_000_000 },
+    { id: "gpt-6.2-sol", input: 2, output: 10, tier: "reasoning", context: 1_050_000 },
+    { id: "gpt-6.1-terra", input: 1, output: 5, tier: "balanced", context: 1_050_000 },
+    { id: "kimi-k3.2-flash", input: 0.3, output: 1.2, tier: "fast", context: 1_048_576 },
     { id: "gpt-6-luna", input: 0.1, output: 0.5, tier: "fast", context: 1_050_000 },
-    { id: "glm-5.3", input: 1.4, output: 4.4, tier: "reasoning", context: 1_000_000 },
+    { id: "glm-5.4", input: 1.4, output: 4.4, tier: "reasoning", context: 1_000_000 },
     { id: "kimi-k3.1-pro", input: 2, output: 10, tier: "reasoning", context: 1_048_576 },
     { id: "haiku-5.5", input: 0.1, output: 0.5, tier: "fast", context: 1_000_000 },
-    { id: "gemini-4-argon", input: 4, output: 20, tier: "balanced", context: 1_048_576 },
+    { id: "gemini-4-neon", input: 3, output: 15, tier: "balanced", context: 1_048_576 },
     { id: "gemini-4-carbon", input: 4, output: 20, tier: "reasoning", context: 1_048_576 },
   ] as const;
 
@@ -208,7 +237,7 @@ describe("current frontier model registry", () => {
   });
 
   it("marks models without local developer checks as not tested", () => {
-    for (const id of ["gemini-3.8-flash", "deepseek-v4.1-flash", "gpt-6-astra", "claude-fable-5.2", "opus-5.5", "sonnet-5.5", "gpt-6.1-sol", "gpt-6-luna", "glm-5.3", "kimi-k3.1-pro", "haiku-5.5", "gemini-4-argon", "gemini-4-carbon"]) {
+    for (const id of ["gemini-helium", "deepseek-v4.1-flash", "gpt-6.3-astra", "claude-fable-5.2", "opus-5.6", "sonnet-5.6", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "glm-5.4", "kimi-k3.1-pro", "kimi-k3.2-flash", "haiku-5.5", "gemini-4-neon", "gemini-4-carbon"]) {
       expect(Object.values(MODEL_BY_ID[id].benchmark)).toEqual([null, null, null, null]);
     }
   });
@@ -241,7 +270,7 @@ describe("picker ties between a model and its successor", () => {
       label: "speed-focused architecture work",
       answers: { task: "coding", scope: "architecture", stakes: "production", priority: "speed", autonomy: "drive" },
       older: "gpt-5.6-sol",
-      current: "gpt-6.1-sol",
+      current: "gpt-6.2-sol",
     },
     {
       label: "a targeted prototype optimized for speed",
@@ -263,9 +292,9 @@ describe("picker ties between a model and its successor", () => {
 
   it("lists current models ahead of older ones", () => {
     const ids = getPickerModelsV2().map((model) => model.id);
-    expect(ids.indexOf("gpt-6.1-sol")).toBeLessThan(ids.indexOf("gpt-5.6-sol"));
+    expect(ids.indexOf("gpt-6.2-sol")).toBeLessThan(ids.indexOf("gpt-5.6-sol"));
     expect(ids.indexOf("gpt-6-luna")).toBeLessThan(ids.indexOf("gpt-5.6-luna"));
-    expect(ids.indexOf("sonnet-5.5")).toBeLessThan(ids.indexOf("sonnet-5"));
+    expect(ids.indexOf("sonnet-5.6")).toBeLessThan(ids.indexOf("sonnet-5"));
     expect(ids.indexOf("claude-fable-5.2")).toBeLessThan(ids.indexOf("claude-fable-5"));
     expect(ids.indexOf("haiku-5.5")).toBeLessThan(ids.indexOf("haiku-4.5"));
   });

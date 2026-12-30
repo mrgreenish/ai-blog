@@ -27,7 +27,7 @@ export const CHAT_SCRIPTS: Record<string, ChatRound[]> = {
       replies: [],
     },
   ],
-  "gemini-3.8-flash": [
+  "gemini-helium": [
     {
       modelMessage:
         "Send the bug report, screenshots, and logs together. I can read all three, then we can check whether the patch actually passes.",
@@ -35,7 +35,7 @@ export const CHAT_SCRIPTS: Record<string, ChatRound[]> = {
     },
     {
       modelMessage:
-        "I’ll use the extra context, but I’ll count the tool calls and tokens too. Flash pricing only helps if the whole task stays efficient.",
+        "I’ll use the extra context, but I’ll count the tool calls and tokens too. A low rate only helps if the whole task stays efficient.",
       replies: ["Show me the evidence", "Make the patch"],
     },
     {
@@ -61,7 +61,7 @@ export const CHAT_SCRIPTS: Record<string, ChatRound[]> = {
       replies: [],
     },
   ],
-  "gpt-6-astra": [
+  "gpt-6.3-astra": [
     {
       modelMessage:
         "Define ‘done’ for the whole task: diagnosis, patch, browser check, tests, and review evidence. Which parts matter here?",
@@ -95,24 +95,24 @@ export const CHAT_SCRIPTS: Record<string, ChatRound[]> = {
       replies: [],
     },
   ],
-  "sonnet-5.5": [
+  "sonnet-5.6": [
     {
       modelMessage:
-        "Before I start: does your code force a specific tool call, or stream my text between tool calls? Both behave differently from Sonnet 5.",
-      replies: ["We force tool choice", "Neither, go ahead"],
+        "Before I start: does your code switch my thinking off, or edit earlier turns? Both worked on Sonnet 5.5 and return an error here.",
+      replies: ["We trim old turns", "Neither, go ahead"],
     },
     {
       modelMessage:
-        "Then run the migration notes first. The list price is the same as Sonnet 5, so the honest comparison is tokens used and whether the task passes.",
+        "Then run the migration notes first. The list price is the same as before, so the honest comparison is tokens used and whether the task passes.",
       replies: ["Fix the bug", "Draft the document"],
     },
     {
       modelMessage:
-        "I’ll take the everyday version of the job. If the same check keeps failing, hand that part to Opus 5.5 instead of retrying me.",
+        "I’ll take the everyday version of the job. If the same check keeps failing, hand that part to Opus 5.6 instead of retrying me.",
       replies: [],
     },
   ],
-  "gpt-6.1-sol": [
+  "gpt-6.2-sol": [
     {
       modelMessage:
         "Give me the outcome, the tools, and the checks. I work through the Responses API, so tool calls belong there.",
@@ -146,15 +146,49 @@ export const CHAT_SCRIPTS: Record<string, ChatRound[]> = {
       replies: [],
     },
   ],
-  "glm-5.3": [
+  "gpt-6.1-terra": [
     {
       modelMessage:
-        "Send the repository and the task as text. I can’t read screenshots; my Flash sibling handles images.",
-      replies: ["Text is fine", "I have a screenshot"],
+        "Show me the screen, the drawing, or the draft. Visual detail and clear writing are what I am pitched for.",
+      replies: ["Here is a screenshot", "Implement this feature"],
     },
     {
       modelMessage:
-        "I always reason, at low, high, or max effort. Pick low for a small change, and keep max for the bug that has already wasted an afternoon.",
+        "I can take the feature too. Give me the acceptance check, and expect tool calls through the Responses API.",
+      replies: ["Run it", "Compare you with Sol"],
+    },
+    {
+      modelMessage:
+        "Fair test: same task, same check, total cost. If the problem keeps branching, Sol is the better starting point.",
+      replies: [],
+    },
+  ],
+  "kimi-k3.2-flash": [
+    {
+      modelMessage:
+        "Set my effort first. I default to max, and at max I overthink everyday work.",
+      replies: ["Use high", "Use low"],
+    },
+    {
+      modelMessage:
+        "Good. Now tell me which directories are mine. Without a boundary I may read files you did not mean to share.",
+      replies: ["Only src/", "Summarize the whole repo"],
+    },
+    {
+      modelMessage:
+        "Understood. Long inputs stay at the same low rate, so send the full log. Keep the planning and the final review with K3.1 Pro.",
+      replies: [],
+    },
+  ],
+  "glm-5.4": [
+    {
+      modelMessage:
+        "Send the repository, the task, and the screenshot. The version before me only read text; I take images and video too.",
+      replies: ["Here is the bug", "Here is the design"],
+    },
+    {
+      modelMessage:
+        "I always reason, and I can get stuck in very long thinking loops. Set an output limit before you leave me alone with the bug.",
       replies: ["Use the API", "Run the weights ourselves"],
     },
     {
@@ -180,10 +214,10 @@ export const CHAT_SCRIPTS: Record<string, ChatRound[]> = {
       replies: [],
     },
   ],
-  "gemini-4-argon": [
+  "gemini-4-neon": [
     {
       modelMessage:
-        "What are we building? I am Google's default for most engineering work, with room for the whole repository in context.",
+        "What are we building? I am the Gemini for complex work where someone is waiting on the answer.",
       replies: ["A multi-file feature", "A quick rename"],
     },
     {
@@ -193,15 +227,15 @@ export const CHAT_SCRIPTS: Record<string, ChatRound[]> = {
     },
     {
       modelMessage:
-        "$2 / $10 per million tokens through November 30, then $4 / $20. Estimate long runs at the later rate.",
+        "$3 / $15 per million tokens. If Helium passes the same tests at half that, use Helium; if I get stuck at high effort, call Carbon.",
       replies: [],
     },
   ],
   "gemini-4-carbon": [
     {
       modelMessage:
-        "Is this a hard one? If Argon can do it, use Argon. I spend more tokens per task to reason and verify.",
-      replies: ["Argon already failed", "Not sure yet"],
+        "Is this a hard one? If Neon can do it, use Neon. I spend more tokens per task to reason and verify.",
+      replies: ["Neon already failed", "Not sure yet"],
     },
     {
       modelMessage:
@@ -326,7 +360,7 @@ export const CHAT_SCRIPTS: Record<string, ChatRound[]> = {
     },
   ],
 
-  "opus-5.5": [
+  "opus-5.6": [
     {
       modelMessage:
         "Hello. What decision or failure are we trying to understand before we change anything?",

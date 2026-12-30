@@ -168,12 +168,12 @@ describe("Dated news entry schema", () => {
     const { SITE_URL } = await import("../siteConfig");
     const news = getNewsEntries();
     expect(news.map((entry) => entry.slug).slice(0, 6)).toEqual([
-      "2026-11-10-01-gemini-4-carbon-and-argon-share-a-price-until-december",
-      "2026-11-09-01-fable-5-2-lowers-the-price-of-the-top-claude-tier",
-      "2026-10-29-01-mistral-large-4-weights-arrive-with-a-lower-api-price",
-      "2026-10-23-01-kimi-k3-1-pro-costs-less-than-the-k3-it-replaces",
-      "2026-10-07-01-haiku-5-5-is-cheap-until-the-prompt-gets-long",
-      "2026-10-06-01-mistral-large-4-enters-public-preview",
+      "2026-12-22-01-kimi-k3-2-flash-is-cheap-if-you-turn-it-down",
+      "2026-12-21-01-opus-5-6-and-sonnet-5-6-keep-their-prices",
+      "2026-12-18-01-gemini-helium-and-neon-fill-in-below-carbon",
+      "2026-12-17-01-mistral-5-nano-and-flash-enter-public-preview",
+      "2026-12-11-01-gpt-6-3-astra-completes-a-new-openai-lineup",
+      "2026-12-02-01-glm-5-4-adds-vision-at-the-same-price",
     ]);
     for (const entry of news.slice(0, 6).filter((e) => e.frontmatter.indexable)) {
       expect(sitemap()).toContainEqual(expect.objectContaining({
@@ -183,11 +183,11 @@ describe("Dated news entry schema", () => {
     }
   });
 
-  it("keeps the focused news index at 37 entries", () => {
+  it("keeps the focused news index at 41 entries", () => {
     const indexable = entries.filter(
       ({ frontmatter }) => frontmatter.indexable === true,
     );
-    expect(indexable).toHaveLength(37);
+    expect(indexable).toHaveLength(41);
   });
 
   it("keeps visible metadata out of entry bodies", () => {

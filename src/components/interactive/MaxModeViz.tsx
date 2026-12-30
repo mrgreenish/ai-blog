@@ -16,7 +16,7 @@ const MODELS = MODEL_REGISTRY.filter((model) => !model.retired);
 
 export function MaxModeViz() {
   const prefix = useId();
-  const [modelId, setModelId] = useState("sonnet-5.5");
+  const [modelId, setModelId] = useState("sonnet-5.6");
   const [inputTokens, setInputTokens] = useState(200_000);
   const [outputTokens, setOutputTokens] = useState(20_000);
   const [budget, setBudget] = useState(20);
@@ -216,10 +216,10 @@ export function MaxModeViz() {
           applies only to legacy request-based Cursor plans; model availability
           and context vary by plan.{" "}
           <a
-            href="https://cursor.com/docs/models-and-pricing"
+            href="https://docs.grok.com/build/agents-window/models-and-pricing"
             className="underline"
           >
-            Check Cursor pricing
+            Check Grok Build (formerly Cursor) pricing
           </a>
           .
         </p>

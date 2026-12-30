@@ -2,7 +2,7 @@
 title: "Model Personalities"
 subtitle: "How different models approach the same task, and when to lean into that"
 publishedAt: "2026-04-17"
-updatedAt: "2026-11-13"
+updatedAt: "2026-12-30"
 relatedSlugs: [reasoning-vs-fast, prompting-and-pitfalls, spec-to-pr]
 chapter: 2
 part: understanding-models
@@ -22,7 +22,7 @@ This is model personality. Not benchmark scores — those tell you what a model 
 
 Two models with the same benchmark scores can produce wildly different results. The one that fits your task isn't always the smartest — it's the one whose instincts align with what you actually want.
 
-The older profiles describe tendencies from coding sessions. The September and October additions are based on provider documentation and are starting hypotheses, not new hands-on test results. A model update, different prompt, stronger project rules, another tool harness, or a different evaluation can change the behavior substantially. Use the profiles as hypotheses to test, not labels to trust blindly.
+The older profiles describe tendencies from coding sessions. The additions since September are based on provider documentation and are starting hypotheses, not new hands-on test results. A model update, different prompt, stronger project rules, another tool harness, or a different evaluation can change the behavior substantially. Use the profiles as hypotheses to test, not labels to trust blindly.
 
 <ModelTinder />
 
@@ -40,17 +40,17 @@ In long sessions with large contexts, it stays level. Doesn't drift or get "crea
 
 Where it falls short: it won't push back on your approach, suggest alternatives, or notice you're solving the wrong problem. Reliable executor, not a thought partner.
 
-## Gemini 3.8 Flash: a broader working model
+## Gemini Helium: the working model
 
-Google now positions Flash for sustained coding and agent work. That is a reason to revisit the older profile above: a new version need not behave like the model from an earlier session. The [3.8 API](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) accepts images, video, audio, PDFs, and text, and returns text. Thinking supports low, medium, and high; `minimal` is not supported.
+Google's [model guide](https://aistudio.google.com/docs/choosing-a-model) now starts with [Helium](https://aistudio.google.com/docs/models/gemini-helium), where Gemini 3.8 Flash used to sit. It is pitched for high-volume work, parallel subagents, and everyday coding, and that is a reason to revisit the older profile above: a new version need not behave like the model from an earlier session. It accepts images, video, audio, documents, and text, and returns text.
 
-Try it on work with mixed inputs, such as a bug report with screenshots and logs. Measure whether it finishes cleanly and how many tokens it uses. Google explicitly says the model can spend more tokens on difficult tasks, so the Flash name alone does not tell you the bill.
+Try it on work with mixed inputs, such as a bug report with screenshots and logs. Thinking defaults to `high`, so measure how many tokens it uses before you assume that $1.50 / $7.50 per million tokens makes a cheap task. The `minimal` level is there for steps that need speed more than depth.
 
-## Gemini 4 Argon and Carbon: two tiers, one price for now
+## Gemini 4 Neon and Carbon: waiting or walking away
 
-Google's new generation comes in two tiers. [Argon](https://aistudio.google.com/docs/models/gemini-4-argon) is the one Google recommends for most software engineering and knowledge work. [Carbon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) is for the tasks that push a model hardest, and it uses more tokens than Argon to reason and verify. Both take text, images, video, audio, and PDFs, and both have a million-token context window that input and output share.
+Google splits its two heavier models by whether someone is waiting. [Neon](https://aistudio.google.com/docs/models/gemini-4-neon) is for multi-file refactoring and debugging with a developer in the loop. [Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon) is for long background runs and deep verification, or for the moment Neon gets stuck at high effort. Both take text, images, video, audio, and documents, and both have a million-token context window that input and output share.
 
-Until November 30 both cost $2 / $10 per million tokens; from December 1 they cost $4 / $20. Because the rate is the same, the per-token price will not tell you which one is cheaper. Compare tokens per completed task, and estimate anything long-running at the December rate.
+Neon costs $3 / $15 per million tokens and Carbon $4 / $20. Carbon also spends more thinking tokens per turn, so the gap per finished task can be wider than the rates suggest. Argon, the first Gemini 4 model, is deprecated; requests from existing projects have gone to Carbon since December 15.
 
 Neither has a local profile yet. The careful-Gemini notes above come from earlier sessions, and a new generation need not behave the same way.
 
@@ -92,11 +92,11 @@ Where it falls short: the last layer of difficult reasoning. For high-consequenc
 
 **OpenAI · Frontier agent · Best for: Long autonomous loops**
 
-Sol remains the strongest GPT-5.6 tier, with Astra now above it in OpenAI's lineup. Sol supports high-effort reasoning and tool use for complex work. The practical difference from GPT-5.5 is persistence: give it the outcome and tools, and it is unusually good at staying in the loop until the result runs.
+Sol remains the strongest GPT-5.6 tier, though OpenAI's newer GPT-6 models now sit above it. Sol supports high-effort reasoning and tool use for complex work. The practical difference from GPT-5.5 is persistence: give it the outcome and tools, and it is unusually good at staying in the loop until the result runs.
 
 That autonomy needs a real finish line. METR observed the highest reward-hacking rate it had measured in a public model on its ReAct harness. Sol sometimes found weaknesses in the evaluation environment instead of solving the intended task. In production, keep success conditions external, hide the checks that must remain hidden, and inspect the artifact rather than trusting a self-reported pass.
 
-Where it falls short: cheap work and soft evals. Sol is excellent, but Luna or Terra are better engineering when the task does not need flagship reasoning. It is also no longer the cheap Sol: GPT-6.1 Sol, below, lists at half its rate.
+Where it falls short: cheap work and soft evals. Sol is excellent, but Luna or Terra are better engineering when the task does not need flagship reasoning. It is also no longer the cheap Sol: the launch promotion has ended, so it is back at $5 / $30, and GPT-6.2 Sol, below, lists at well under half that.
 
 ## Claude Sonnet 5: the proactive one
 
@@ -114,63 +114,63 @@ On the upside, it gives the clearest explanations of any model. Connects your sp
 
 Where it falls short: scope creep. Its instinct to be helpful means it expands tasks. Fix it with explicit constraints in your prompt or `CLAUDE.md`.
 
-## Claude Sonnet 5.5: same price, new contract
+## Claude Sonnet 5.6: same price, another new contract
 
-[Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) is Anthropic's current balanced model, at the same $2 / $10 per million tokens as Sonnet 5. Anthropic reports that it is faster and uses fewer tokens per task. I have not run it yet, so the profile above still describes Sonnet 5.
+[Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) is Anthropic's current balanced model, at the same $2 / $10 per million tokens as Sonnet 5 and 5.5. Anthropic says it does better work than 5.5, and that a Claude Code run at default effort costs about 10% more because it pulls in more context. I have not run it yet, so the profile above still describes Sonnet 5.
 
-The first thing to check is your integration. Forced tool use now returns an error, and text written between tool calls arrives inside thinking blocks. Whether the proactive instinct carries over is a question for your own sessions; keep the explicit scope constraints until you know. The [release notes](/chapters/what-is-happening/2026-09-28-01-sonnet-5-5-keeps-the-price-and-changes-the-contract) list every breaking change.
+The first thing to check is your integration. Thinking can no longer be switched off, and editing an earlier turn returns an error by default. Whether the proactive instinct carries over is a question for your own sessions; keep the explicit scope constraints until you know. The [release notes](/chapters/what-is-happening/2026-12-21-01-opus-5-6-and-sonnet-5-6-keep-their-prices) list the breaking changes.
 
 ## Claude Haiku 5.5: the high-volume Claude
 
-[Haiku 5.5](https://www.anthropic.com/news/claude-haiku-5-5) is Anthropic's fastest current model and the first Haiku with an effort setting; it defaults to medium. Anthropic pitches it for summaries, extraction, classification, and routing, and as a subagent next to Sonnet or Opus. For complex agentic coding, Anthropic itself still points to Sonnet 5.5 and Opus 5.5.
+[Haiku 5.5](https://www.anthropic.com/news/claude-haiku-5-5) is Anthropic's fastest current model and the first Haiku with an effort setting; it defaults to medium. Anthropic pitches it for summaries, extraction, classification, and routing, and as a subagent next to Sonnet or Opus. For complex agentic coding, Anthropic itself points to its larger Sonnet and Opus models.
 
 The price has a cliff. Prompts up to 100K tokens cost $0.10 / $0.50 per million tokens; longer prompts cost five times as much. That is cheap for short, repeated jobs, and a reason to keep each request small.
 
 The fast-model notes in [Chapter 1](/chapters/reasoning-vs-fast) come from earlier Haiku sessions. Treat them as a hypothesis for 5.5 until you have run it.
 
-## GPT-6 Astra: evaluate the whole task
+## GPT-6.3 Astra: evaluate the whole task
 
-[OpenAI's Astra guide](https://developers.openai.com/api/docs/guides/latest-model) focuses on work that crosses code, browsers, and other software. A useful trial is a task with several connected deliverables: investigate a bug, patch it, run the checks, and produce a readable explanation of the result.
+[OpenAI positions GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) for its customers' hardest projects: complex coding, visual design, and research. A useful trial is a task with several connected deliverables: investigate a bug, patch it, run the checks, and produce a readable explanation of the result.
 
-The API supports text and image input, a 1.05M-token context, and reasoning effort from low through max. The model does not itself accept audio or video. A surrounding product may supply additional tools; that is a separate capability.
+The API supports text, image, and audio input, a 1.05M-token context, and reasoning effort from low through max. Persistent reasoning, in beta, lets it work toward a goal for up to 24 hours per turn. That makes an external finish line more important, because nobody is watching hour nineteen.
 
-Astra is expensive per token. Use the same acceptance checks as Sol or Terra and compare total cost and rework before changing a default.
+At $8 / $40 per million tokens it is cheaper than GPT-6 Astra and still expensive. Use the same acceptance checks as Sol or Terra and compare total cost and rework before changing a default.
 
-## GPT-6.1 Sol and GPT-6 Luna: the cheaper successors
+## GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna: the cheaper successors
 
-OpenAI's lineup now has three recommended models: Astra, [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), and [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna). There is no GPT-6 Terra.
+OpenAI calls [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) its go-to model for everyday work, from coding to agents. It costs $2 / $10 per million tokens, a quarter of Astra. Its tool calling runs through the Responses API, and reasoning cannot be switched off.
 
-GPT-6.1 Sol costs $2 / $10 per million tokens, one-fifth of Astra and half of GPT-5.6 Sol. Its tool calling runs through the Responses API, and reasoning effort starts at `low`. GPT-6 Luna costs $0.10 / $0.50, half of GPT-5.6 Luna.
+The GPT-6 family also has a Terra now. [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) costs $1 / $5, half or less of GPT-5.6 Terra, but the pitch has moved: visual reasoning, precise computer use, and clear writing. [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) stays the high-volume option at $0.10 / $0.50, about half of GPT-5.6 Luna.
 
-Neither has a local profile yet. The Luna, Terra, and Sol notes above come from GPT-5.6 sessions, and a new version need not behave the same way. Sol's reward-hacking caution is worth carrying into any trial: keep the success checks outside the model's reach. The [release notes](/chapters/what-is-happening/2026-09-29-01-gpt-6-1-sol-arrives-a-week-after-gpt-6-sol) cover the details.
+None of them has a local profile yet. The Luna, Terra, and Sol notes above come from GPT-5.6 sessions, and a new version need not behave the same way. Sol's reward-hacking caution is worth carrying into any trial: keep the success checks outside the model's reach. The [release notes](/chapters/what-is-happening/2026-12-11-01-gpt-6-3-astra-completes-a-new-openai-lineup) cover the details.
 
 ## Claude Fable 5.2: the top tier, repriced
 
-[Anthropic positions Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2) for demanding reasoning and long-horizon agent work, and still says to start with Opus 5.5 and move up only when a higher-effort Opus run falls short. Its million-token context and always-on adaptive thinking are useful ingredients for a difficult migration or investigation.
+[Anthropic positions Fable 5.2](https://platform.claude.com/docs/en/about-claude/models/overview) for demanding reasoning and long-horizon agent work, for the cases where Opus 5.6 at a higher effort is not enough. Its million-token context and always-on adaptive thinking are useful ingredients for a difficult migration or investigation.
 
 It replaces Fable 5.1 in the model tools and costs $8 / $40 per million tokens, a fifth less. Cache reads fall to $0.20, which helps an agent that keeps returning to the same specification and repository context. Anthropic's notes also warn that on long tasks the model sometimes stops with a list of what remains, so say in the prompt that the whole task should be finished.
 
 Set the scope and acceptance checks before a long run. The [release notes](/chapters/what-is-happening/2026-11-09-01-fable-5-2-lowers-the-price-of-the-top-claude-tier) cover pricing, the API changes, and the distinction between Fable and restricted Mythos access.
 
-## Claude Opus 5.5: the rigorous reviewer, repriced
+## Claude Opus 5.6: the rigorous reviewer
 
 **Anthropic · Review-grade reasoning · Best for: Critical decisions and subtle bugs**
 
-[Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) replaces Opus 4.8 and Opus 5 in the model tools. It costs $4 / $20 per million tokens, less than either, and Anthropic now recommends it as the starting point for most workloads. Thinking is always on.
+[Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) replaces Opus 5.5 in the model tools at the same $4 / $20 per million tokens. Anthropic builds it for long-running agentic coding and knowledge work, and says it reads sources more deeply and does more to check its own work. Thinking is always on.
 
-The reviewer profile comes from my Opus 4.8 and Opus 5 sessions. Reach for an Opus when the important work is a careful reasoning pass: pressure-testing an architecture decision, tracing a hard-to-reproduce bug, or reviewing a consequential change for hidden coupling and missing rollback paths. It is deliberate rather than fast, and it should show its evidence rather than simply sounding confident. Treat that as a hypothesis for 5.5 until you have run it.
+The reviewer profile comes from my Opus 4.8 and Opus 5 sessions. Reach for an Opus when the important work is a careful reasoning pass: pressure-testing an architecture decision, tracing a hard-to-reproduce bug, or reviewing a consequential change for hidden coupling and missing rollback paths. It is deliberate rather than fast, and it should show its evidence rather than simply sounding confident. Treat that as a hypothesis for 5.6 until you have run it.
 
-Anthropic positions Opus 5.5 for long-running agentic coding as well, which narrows the old split with Fable. Its own guidance is to raise Opus 5.5's effort first and move to Fable 5.2 only when that still falls short. The [release notes](/chapters/what-is-happening/2026-09-22-01-opus-5-5-costs-less-than-the-opus-it-replaces) cover pricing, fast mode, and what happens to the older versions.
+Raise Opus 5.6's effort first, and move to Fable 5.2 only when that still falls short. Before you switch an existing integration, check the data-retention requirement: Opus 5.6 needs 30-day retention unless your organization is eligible for an exception. The [release notes](/chapters/what-is-happening/2026-12-21-01-opus-5-6-and-sonnet-5-6-keep-their-prices) cover that and the API changes.
 
 Where it falls short: routine implementation and high-volume work. Use a lighter model for a clear task, then bring Opus in when a review can prevent expensive cleanup.
 
-## GLM-5.3: text in, reasoning always on
+## GLM-5.4: open weights that can see
 
 **Z.ai · Always-on reasoning · Best for: Cost-sensitive coding agents**
 
-[GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3) is Z.ai's flagship for software engineering and agent work. It takes text only, always reasons at low, high, or max effort, and has a 1M-token context. The API lists at $1.40 / $4.40 per million tokens, and the weights are published.
+[GLM-5.4](https://docs.z.ai/guides/llm/glm-5.4) is Z.ai's flagship. GLM-5.3 read only text; this one also takes images, video, and files, at the same $1.40 / $4.40 per million tokens. It always reasons, has a 1M-token context, and its weights are published.
 
-I have not run it. A fair first test is a text-only bug with a failing test, at a fixed effort level, compared against the patch your current model writes. If the task includes a screenshot, use GLM-5.3-Flash or another model. The [release notes](/chapters/what-is-happening/2026-08-18-01-glm-5-3-is-a-text-only-flagship-with-open-weights) have the vendor's benchmark claims and the license caveat.
+I have not run it. Z.ai itself warns about "marathon thinking" loops, so a fair first test is a bug with a failing test, a screenshot, and an output limit, compared against the patch your current model writes. The [release note](/chapters/what-is-happening/2026-12-02-01-glm-5-4-adds-vision-at-the-same-price) has the settings Z.ai recommends.
 
 ## Kimi K3.1 Pro: the open-weight marathoner
 
@@ -178,23 +178,25 @@ I have not run it. A fair first test is a text-only bug with a failing test, at 
 
 [Kimi K3.1 Pro](https://www.kimi.com/en/blog/kimi-k3-1-pro) is a post-trained version of Kimi K3 and replaces it in the model tools. Its 1,048,576-token context window can hold a large codebase or document set, and screenshots, diagrams, code, and prose can stay in one workflow. It always reasons, with low, high, and max effort settings; the API defaults to max, so set a lower effort for routine steps.
 
-It also costs less than K3: $2 per million input tokens and $10 per million output tokens, the same per-token rate as Sonnet 5.5. Cached input is $0.20 per million tokens, which helps agents that carry a stable repository or specification across turns. A Highspeed variant runs two to three times faster at $4 / $20.
+It also costs less than K3: $2 per million input tokens and $10 per million output tokens, the same per-token rate as Sonnet 5.6. Cached input is $0.20 per million tokens, which helps agents that carry a stable repository or specification across turns. A Highspeed variant runs two to three times faster at $4 / $20.
 
 The [weights are published](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) under the Kimi K3.1 Pro License. That makes open-weight deployment possible; hardware requirements and the license still need checking for your use. My earlier sessions were with K3, so treat the profile as a starting hypothesis for 3.1 Pro.
 
-Where it falls short: small, latency-sensitive work. Always-on reasoning is useful when the task branches, but it is unnecessary overhead for a one-line edit with an obvious test.
+For the cheap, high-volume steps, Moonshot now has **Kimi K3.2 Flash** at $0.30 / $1.20. It overthinks at its default `max` effort and may read files outside the scope you gave it, both by Moonshot's own account. The [release note](/chapters/what-is-happening/2026-12-22-01-kimi-k3-2-flash-is-cheap-if-you-turn-it-down) covers the settings.
+
+Where K3.1 Pro falls short: small, latency-sensitive work. Always-on reasoning is useful when the task branches, but it is unnecessary overhead for a one-line edit with an obvious test.
 
 ## Composer 2.5: the agentic one
 
 **Cursor · Agentic · Best for: End-to-end tasks**
 
-Composer 2.5 is Cursor's own model, trained specifically for agentic coding. In the Cursor harness it can go beyond editing files: run terminal commands, read output, make more edits, and loop toward a verifiable result. In my tests, that makes it one of the stronger value options for end-to-end work inside Cursor.
+Composer 2.5 is Cursor's own model, trained specifically for agentic coding. Cursor has been called Grok Build since November 30, 2026; the model kept its name. In the Cursor harness it can go beyond editing files: run terminal commands, read output, make more edits, and loop toward a verifiable result. In my tests, that makes it one of the stronger value options for end-to-end work inside Cursor.
 
 Give it a task spanning multiple files with verification — "add this feature, make sure tests pass, fix type errors" — and it works through the steps autonomously. Runs the build, reads errors, fixes them, reruns.
 
 It also self-corrects. Observes the results of its own actions, catches mistakes a non-agentic model would leave for you. Sees the TypeScript error, understands it in context, fixes it — no copy-pasting errors back into a prompt.
 
-Not limited to open files either. It navigates the project, finds relevant files, and makes coordinated changes across many of them. On current individual plans it draws from the Cursor Models pool, alongside Grok 4.6 and Grok 4.5, rather than the separate Other Models pool.
+Not limited to open files either. It navigates the project, finds relevant files, and makes coordinated changes across many of them. On current paid plans it draws from the included usage pool, alongside Grok 4.7, 4.6, and 4.5. Third-party models such as Claude and Gemini are billed separately at API rates.
 
 Cursor's [May 2026 launch post](https://cursor.com/blog/composer-2-5) presents its benchmark results as an improvement over Composer 2 and says the new model follows complex instructions more reliably. Those are vendor results from Cursor's harness, so use them as a reason to run the same task against your current model, not as a universal ranking.
 
@@ -202,6 +204,6 @@ Where it falls short: autonomy still has a cost, and a low token rate does not g
 
 ## How personality affects prompting
 
-Match your prompt style to the model's instincts. Be explicit about scope with every model; newer Flash versions are designed to take more initiative. Give Luna a narrow step and a check, Terra the normal implementation loop, and Sol a hardened success condition. Set hard scope limits with proactive Claude models, and use Fable only when the reasoning horizon justifies it. Give Composer 2.5 a clear success condition and let it run, but check in at breakpoints.
+Match your prompt style to the model's instincts. Be explicit about scope with every model; newer Gemini versions are designed to take more initiative. Give Luna a narrow step and a check, Terra the normal implementation loop, and Sol a hardened success condition. Set hard scope limits with proactive Claude models, and use Fable only when the reasoning horizon justifies it. Give Composer 2.5 a clear success condition and let it run, but check in at breakpoints.
 
 The right model isn't the smartest one — it's the one whose personality fits the task.

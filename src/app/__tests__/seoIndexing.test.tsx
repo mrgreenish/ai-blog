@@ -17,14 +17,14 @@ describe("selective news indexing", () => {
   const allEntries = getNewsEntries();
   const indexableEntries = getIndexableNewsEntries();
 
-  it("keeps all 63 reports public while selecting 37 for search", () => {
-    expect(allEntries).toHaveLength(63);
-    expect(indexableEntries).toHaveLength(37);
+  it("keeps all 70 reports public while selecting 41 for search", () => {
+    expect(allEntries).toHaveLength(70);
+    expect(indexableEntries).toHaveLength(41);
   });
 
   it("renders all reports in the visible news feed", () => {
     render(<NewsFeedList entries={allEntries} />);
-    expect(screen.getAllByRole("article")).toHaveLength(63);
+    expect(screen.getAllByRole("article")).toHaveLength(70);
   });
 
   it("keeps all reports in RSS", async () => {
@@ -32,7 +32,7 @@ describe("selective news indexing", () => {
     const newsCategories = xml.match(
       /<category>What Is Happening<\/category>/g,
     );
-    expect(newsCategories).toHaveLength(63);
+    expect(newsCategories).toHaveLength(70);
 
     for (const entry of allEntries) {
       expect(xml).toContain(
@@ -43,7 +43,7 @@ describe("selective news indexing", () => {
 
   it("puts only indexable reports and public tools in the sitemap", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(60 + TOOL_CATALOG.length);
+    expect(entries).toHaveLength(64 + TOOL_CATALOG.length);
     for (const tool of TOOL_CATALOG) {
       expect(entries.some(entry => entry.url === `${SITE_URL}/tools/${tool.id}`)).toBe(true);
     }

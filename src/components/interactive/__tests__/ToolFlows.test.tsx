@@ -24,12 +24,12 @@ afterEach(() => {
 });
 
 describe("Useful tool outputs", () => {
-  it("shows a dated promotional label beside the estimate while it applies", () => {
+  it("shows the registry check date and no expired promotional label", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date("2026-11-12T12:00:00Z"));
+    vi.setSystemTime(new Date("2026-12-30T12:00:00Z"));
     render(<QuickEstimate />);
-    expect(screen.getByText(/Introductory pricing through December 31, 2026/)).toBeVisible();
-    expect(screen.getByText(/Full registry checked 2026-11-12/)).toBeVisible();
+    expect(screen.queryByText(/Introductory pricing/)).toBeNull();
+    expect(screen.getByText(/Full registry checked 2026-12-30/)).toBeVisible();
   });
 
   it("shows Mistral's profile and clearly labelled scripted example", async () => {

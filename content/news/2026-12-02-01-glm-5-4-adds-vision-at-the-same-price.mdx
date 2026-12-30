@@ -1,0 +1,16 @@
+---
+title: "GLM-5.4 adds vision at the same price"
+publishedAt: '2026-12-02'
+lastVerifiedAt: '2026-12-30'
+primarySourceUrl: 'https://docs.z.ai/guides/llm/glm-5.4'
+indexable: false
+---
+GLM-5.3 could not read a screenshot. **GLM-5.4** can: Z.ai's new flagship takes text, images, video, and files, and returns text. The price has not moved. It lists at **$1.40 input / $4.40 output per million tokens**, with cached input at $0.26. [Z.ai pricing](https://docs.z.ai/guides/overview/pricing).
+
+The context window is 1M tokens, with up to 128K output. Z.ai says the model runs part of its network twice, so it can reason more deeply without more parameters. The weights are on [Hugging Face](https://huggingface.co/zai-org/GLM-5.4) under their own license, so read the terms before you plan around them.
+
+Two practical notes come from the [model documentation](https://docs.z.ai/guides/llm/glm-5.4). Z.ai recommends `max` effort, and thinking cannot be turned off. It also admits that the model can fall into very long "marathon thinking" loops. Set an output limit before an unattended run.
+
+This entry is dated by Mistral, which announced GLM-5.4 on its own platform on December 2 as a launch-day release. Z.ai's release notes had no entry for it when I checked.
+
+GLM-5.4 replaces GLM-5.3 in the [model tools](/chapters/reasoning-vs-fast) and is marked “not tested.”

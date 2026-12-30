@@ -194,15 +194,15 @@ function CostExampleSection({
         )}
         <ul style={variant === "sharepoint" ? { margin: "0 0 12px", paddingLeft: "24px" } : undefined}>
           <li>
-            {getModelDisplayName("gemini-3.8-flash")} implementation:{" "}
-            {formatAboutCost("gemini-3.8-flash", 120_000, 20_000)}
+            {getModelDisplayName("gemini-helium")} implementation:{" "}
+            {formatAboutCost("gemini-helium", 120_000, 20_000)}
           </li>
           <li>
             Total with {getModelDisplayName("claude-fable-5.2")} planning:{" "}
             about{" "}
             {formatCost(
               calcGuidelinesCost("claude-fable-5.2", 300_000, 20_000) +
-                calcGuidelinesCost("gemini-3.8-flash", 120_000, 20_000)
+                calcGuidelinesCost("gemini-helium", 120_000, 20_000)
             )}
           </li>
         </ul>
@@ -232,14 +232,14 @@ function CostExampleSection({
           {formatAboutCost("claude-fable-5.2", 300_000, 20_000)}
         </li>
         <li>
-          {getModelDisplayName("gpt-5.6-terra")} implementation:{" "}
-          {formatAboutCost("gpt-5.6-terra", 120_000, 20_000)}
+          {getModelDisplayName("gpt-6.1-terra")} implementation:{" "}
+          {formatAboutCost("gpt-6.1-terra", 120_000, 20_000)}
         </li>
         <li>
           Total: about{" "}
           {formatCost(
             calcGuidelinesCost("claude-fable-5.2", 300_000, 20_000) +
-              calcGuidelinesCost("gpt-5.6-terra", 120_000, 20_000)
+              calcGuidelinesCost("gpt-6.1-terra", 120_000, 20_000)
           )}
         </li>
       </ul>

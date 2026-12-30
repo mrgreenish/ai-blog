@@ -55,7 +55,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F50D}",
           description:
             "Use AI to catch mechanical bugs, type errors, and security issues before human review.",
-          model: "Claude Opus 5.5 / GPT-6.1 Sol",
+          model: "Claude Opus 5.6 / GPT-6.2 Sol",
           tools: ["Cursor BugBot", "Codex on GitHub", "GitHub PR"],
           steps: [
             {
@@ -184,7 +184,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F3A8}",
           description:
             "Go from Figma design to production component with typed props, design tokens, and Storybook stories.",
-          model: "Claude Sonnet 5.5",
+          model: "Claude Sonnet 5.6",
           tools: ["Figma MCP", "Cursor", "Storybook", "SKILL.md"],
           steps: [
             {
@@ -248,7 +248,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F3AB}",
           description:
             "Turn a Jira ticket into a working PR using acceptance criteria as test cases and edge cases as guardrails.",
-          model: "GPT-5.6 Terra",
+          model: "GPT-6.1 Terra",
           tools: ["AI ticket generator", "Cursor", "Figma MCP", "GitHub"],
           steps: [
             {
@@ -310,7 +310,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F4DD}",
           description:
             "Go from a developer spec to a working PR with tests, following a plan-first approach.",
-          model: "Claude Fable 5.2 / GPT-6 Astra / Kimi K3.1 Pro",
+          model: "Claude Fable 5.2 / GPT-6.3 Astra / Kimi K3.1 Pro",
           tools: ["Cursor", "Claude Code", "GitHub Actions"],
           steps: [
             {
@@ -377,7 +377,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F9F1}",
           description:
             "Build new features by composing existing components using atomic design principles.",
-          model: "GPT-5.6 Terra",
+          model: "GPT-6.1 Terra",
           tools: ["Cursor with project rules", "Storybook", "cva"],
           steps: [
             {
@@ -442,7 +442,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F41B}",
           description:
             "You can reproduce it \u2014 skip straight to isolating and fixing the bug.",
-          model: "GPT-5.6 Terra",
+          model: "GPT-6.1 Terra",
           tools: ["Cursor", "Claude Code"],
           steps: [
             {
@@ -495,7 +495,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F41B}",
           description:
             "You can\u2019t reproduce it yet \u2014 start by building a reliable repro before fixing anything.",
-          model: "GPT-6.1 Sol / Kimi K3.1 Pro",
+          model: "GPT-6.2 Sol / Kimi K3.1 Pro",
           tools: ["Cursor", "Claude Code"],
           steps: [
             {
@@ -560,7 +560,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F5B1}\uFE0F",
           description:
             "Configure Cursor with project rules and optimized settings for AI-assisted development.",
-          model: "Claude Sonnet 5.5 (in Cursor)",
+          model: "Claude Sonnet 5.6 (in Cursor)",
           tools: ["Cursor", ".cursor/rules/*.mdc"],
           steps: [
             {
@@ -606,7 +606,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F4BB}",
           description:
             "Set up Claude Code CLI and Codex for terminal-based AI development with CLAUDE.md project context.",
-          model: "Claude Fable 5.2 / Claude Opus 5.5 / Sonnet 5.5",
+          model: "Claude Fable 5.2 / Claude Opus 5.6 / Sonnet 5.6",
           tools: ["Claude Code CLI", "CLAUDE.md", "GitHub Codex"],
           steps: [
             {
@@ -659,7 +659,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F308}",
           description:
             "Connect Figma to your AI development tools via Model Context Protocol for design-to-code workflows.",
-          model: "Claude Sonnet 5.5",
+          model: "Claude Sonnet 5.6",
           tools: ["Figma MCP", "Cursor"],
           steps: [
             {
@@ -716,7 +716,7 @@ export const TREE_NODES: Record<string, TreeNode> = {
           emoji: "\u{1F916}",
           description:
             "Set up AI agents with proper guardrails and learn the skills ecosystem for safe autonomous operation.",
-          model: "Claude Fable 5.2 / GPT-6 Astra / Kimi K3.1 Pro",
+          model: "Claude Fable 5.2 / GPT-6.3 Astra / Kimi K3.1 Pro",
           tools: ["Claude Code", "SKILL.md", "GitHub Actions"],
           steps: [
             {

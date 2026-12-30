@@ -15,7 +15,7 @@ const MODELS: ModelStub[] = [
   { id: "gemini-flash", name: "Gemini Flash", why: { targeted: "Fast targeted edits", vision: "Best vision model" } },
   { id: "sonnet-5", name: "Sonnet 5", why: { multifile: "Great at multi-file", writing: "Strong writing" } },
   { id: "opus-4.8", name: "Opus 4.8", why: { critical: "Best for critical systems", reasoning: "Deep reasoning" } },
-  { id: "opus-5.5", name: "Opus 5.5", why: { critical: "Rigorous critical review", reasoning: "Review-grade reasoning" } },
+  { id: "opus-5.6", name: "Opus 5.6", why: { critical: "Rigorous critical review", reasoning: "Review-grade reasoning" } },
   {
     id: "composer-2.5",
     name: "Composer 2.5",
@@ -249,7 +249,7 @@ describe("getRecommendation()", () => {
       task: "reasoning", scope: "architecture", stakes: "critical",
       priority: "accuracy", autonomy: "gaps",
     });
-    expect(rec.model.id).toBe("opus-5.5");
+    expect(rec.model.id).toBe("opus-5.6");
   });
 
   it("returns a runner-up different from the winner", () => {
@@ -360,12 +360,12 @@ describe("real-world scenarios", () => {
     expect(rec.model.id).toBe("sonnet-5");
   });
 
-  it("critical system design: reasoning + architecture + critical + accuracy + gaps → opus-5.5", () => {
+  it("critical system design: reasoning + architecture + critical + accuracy + gaps → opus-5.6", () => {
     const rec = getRecommendation(MODELS, {
       task: "reasoning", scope: "architecture", stakes: "critical",
       priority: "accuracy", autonomy: "gaps",
     });
-    expect(rec.model.id).toBe("opus-5.5");
+    expect(rec.model.id).toBe("opus-5.6");
   });
 
   it("full autonomous agent task: coding + autonomous + prototype + speed + drive → composer-2", () => {
@@ -418,12 +418,16 @@ describe("scoreDimensions()", () => {
       "composer-2.5-fast",
       "opus-fast",
       "opus-5",
-      "opus-5.5",
-      "sonnet-5.5",
-      "gpt-6.1-sol",
+      "opus-5.6",
+      "sonnet-5.6",
+      "gpt-6.2-sol",
+      "gpt-6.1-terra",
       "gpt-6-luna",
-      "glm-5.3",
+      "glm-5.4",
       "kimi-k3",
+      "kimi-k3.2-flash",
+      "gemini-4-neon",
+      "gemini-helium",
     ];
     const answers = allAnswers({
       task: "coding",
@@ -702,27 +706,27 @@ describe("Mistral suitability", () => {
 });
 
 // ---------------------------------------------------------------------------
-// October 2026 additions
+// Successors added since October 2026
 // ---------------------------------------------------------------------------
-describe("October 2026 model additions", () => {
+describe("successor models", () => {
   it("ranks each successor at or above the version it follows on its home turf", () => {
     const review = allAnswers({
       task: "reasoning", scope: "architecture", stakes: "critical", priority: "accuracy",
     });
-    expect(score("opus-5.5", review)).toBeGreaterThanOrEqual(score("opus-5", review));
+    expect(score("opus-5.6", review)).toBeGreaterThanOrEqual(score("opus-5", review));
 
     const everyday = allAnswers({ task: "coding", scope: "multifile" });
-    expect(score("sonnet-5.5", everyday)).toBeGreaterThan(score("sonnet-5", everyday));
+    expect(score("sonnet-5.6", everyday)).toBeGreaterThan(score("sonnet-5", everyday));
 
     const loop = allAnswers({ scope: "autonomous", autonomy: "drive" });
-    expect(score("gpt-6.1-sol", loop)).toBeGreaterThan(score("gpt-5.6-sol", loop));
+    expect(score("gpt-6.2-sol", loop)).toBeGreaterThan(score("gpt-5.6-sol", loop));
 
     const narrow = allAnswers({ stakes: "internal", autonomy: "targeted" });
     expect(score("gpt-6-luna", narrow)).toBeGreaterThan(score("gpt-5.6-luna", narrow));
   });
 
-  it("steers visual tasks away from text-only GLM-5.3", () => {
-    const vision = scoreDimensions("glm-5.3", allAnswers({ task: "vision" }));
-    expect(vision.dimensions.find((d) => d.dimension === "task")?.points).toBeLessThan(0);
+  it("rewards visual tasks now that GLM-5.4 reads images", () => {
+    const vision = scoreDimensions("glm-5.4", allAnswers({ task: "vision" }));
+    expect(vision.dimensions.find((d) => d.dimension === "task")?.points).toBeGreaterThan(0);
   });
 });

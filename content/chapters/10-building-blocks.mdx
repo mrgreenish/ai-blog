@@ -67,7 +67,7 @@ The rules I find most valuable:
 - **File and naming conventions.** Where new components go, how they're named. The model follows whatever pattern it sees — make sure it sees the right one.
 - **Tech stack constraints.** "Use server components by default," "data fetching goes through `@/lib/api`," "no `useEffect` for data loading." Catches the most common drift.
 
-**Project skills** — stored in locations such as `.cursor/skills/` or `.agents/skills/` — go further: reusable instruction sets for specific types of tasks. Creating a component, implementing a Figma design, setting up a new page. Where rules say "follow these conventions," skills say "here's the full workflow." Cursor discovers both locations; see the current [Skills documentation](https://cursor.com/docs/skills) for supported user-level and nested project paths.
+**Project skills** — stored in locations such as `.cursor/skills/` or `.agents/skills/` — go further: reusable instruction sets for specific types of tasks. Creating a component, implementing a Figma design, setting up a new page. Where rules say "follow these conventions," skills say "here's the full workflow." Cursor discovers both locations; see the current [Skills documentation](https://docs.grok.com/build/agents-window/skills) for supported user-level and nested project paths.
 
 A well-written component creation skill: check existing atoms first, use the project's `cva` variant pattern, add TypeScript props interface, create a Storybook story, register in the component index. Same recipe every time, consistent output regardless of how you phrased the prompt.
 

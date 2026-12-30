@@ -163,8 +163,8 @@ export function scoreDimensions(modelId: string, answers: Answers): ModelScore {
   }
 
   // Editorial suitability scores, not measured benchmark results.
-  if (modelId === "gpt-6-astra" || modelId === "claude-fable-5.2") {
-    const astra = modelId === "gpt-6-astra";
+  if (modelId === "gpt-6.3-astra" || modelId === "claude-fable-5.2") {
+    const astra = modelId === "gpt-6.3-astra";
     dim("task", task === "reasoning" ? 7 : task === "coding" ? 6 : task === "analysis" ? 6 : task === "vision" && astra ? 4 : 2,
       "Provider positions this model for difficult reasoning and sustained work; verify on your own task");
     dim("scope", scope === "autonomous" ? (astra ? 8 : 7) : scope === "architecture" ? (astra ? 6 : 8) : scope === "multifile" ? 6 : -5,
@@ -177,7 +177,7 @@ export function scoreDimensions(modelId: string, answers: Answers): ModelScore {
       "A candidate for sustained execution with review checkpoints");
   }
 
-  if (modelId === "opus-5.5") {
+  if (modelId === "opus-5.6") {
     dim("task", task === "reasoning" ? 5 : task === "coding" ? 5 : task === "analysis" ? 4 : task === "writing" ? 3 : 0,
       "Anthropic's recommended starting point for demanding coding and knowledge work; verify on your own task");
     dim("scope", scope === "architecture" ? 5 : scope === "multifile" ? 4 : scope === "autonomous" ? 4 : 0,
@@ -190,9 +190,9 @@ export function scoreDimensions(modelId: string, answers: Answers): ModelScore {
       "A candidate for sustained execution with review checkpoints");
   }
 
-  if (modelId === "sonnet-5.5") {
+  if (modelId === "sonnet-5.6") {
     dim("task", task === "coding" ? 3 : task === "reasoning" ? 2 : task === "writing" ? 3 : task === "analysis" ? 3 : 0,
-      "Anthropic positions Sonnet 5.5 for everyday coding, bug fixes, and documents");
+      "Anthropic positions Sonnet 5.6 for well-scoped coding, agent work, and documents");
     dim("scope", scope === "multifile" ? 3 : scope === "architecture" ? 3 : scope === "autonomous" ? 1 : 0,
       "Million-token context at Sonnet 5's list price");
     dim("stakes", stakes === "production" ? 2 : stakes === "internal" ? 2 : 0,
@@ -200,18 +200,18 @@ export function scoreDimensions(modelId: string, answers: Answers): ModelScore {
     dim("priority", priority === "balance" ? 3 : priority === "accuracy" ? 2 : 0,
       "The balanced tier in the current Claude lineup");
     dim("autonomy", autonomy === "gaps" ? 3 : autonomy === "drive" ? 2 : 0,
-      "Provider-reported agentic gains over Sonnet 5; not yet tested locally");
+      "Provider-reported agentic gains over Sonnet 5.5; not yet tested locally");
   }
 
-  if (modelId === "gpt-6.1-sol") {
+  if (modelId === "gpt-6.2-sol") {
     dim("task", task === "coding" ? 5 : task === "reasoning" ? 5 : task === "analysis" ? 4 : task === "vision" ? 3 : 0,
-      "OpenAI positions GPT-6.1 Sol for complex coding and professional work below Astra pricing");
+      "OpenAI calls GPT-6.2 Sol its go-to model for everyday coding and agents, below Astra pricing");
     dim("scope", scope === "autonomous" ? 7 : scope === "multifile" ? 5 : scope === "architecture" ? 5 : scope === "targeted" ? -2 : 0,
-      scope === "targeted" ? "A pointed edit rarely needs this tier" : "Computer use, hosted shell, and a 1.05M-token context for multi-stage work");
+      scope === "targeted" ? "A pointed edit rarely needs this tier" : "Computer use and a 1.05M-token context for multi-stage work");
     dim("stakes", stakes === "production" ? 4 : stakes === "critical" ? 4 : stakes === "prototype" ? -3 : 0,
       "Keep success checks external until you have local results");
     dim("priority", priority === "accuracy" ? 5 : priority === "balance" ? 2 : priority === "speed" ? -2 : 0,
-      priority === "balance" ? "Half the standard token rate of GPT-5.6 Sol" : "");
+      priority === "balance" ? "Well under half the standard token rates of GPT-5.6 Sol" : "");
     dim("autonomy", autonomy === "drive" ? 7 : autonomy === "gaps" ? 4 : autonomy === "targeted" ? -2 : 0,
       "A candidate for long tool-use loops with review checkpoints");
   }
@@ -226,12 +226,40 @@ export function scoreDimensions(modelId: string, answers: Answers): ModelScore {
     dim("priority", priority === "speed" ? 6 : priority === "balance" ? 3 : priority === "accuracy" ? -2 : 0,
       priority === "accuracy" ? "Use a heavier tier when accuracy dominates" : "Half the token rate of GPT-5.6 Luna");
     dim("autonomy", autonomy === "targeted" ? 5 : autonomy === "drive" ? -3 : 0,
-      autonomy === "targeted" ? "Suited to pointed edits with a cheap check" : "Escalate long autonomous loops to GPT-6.1 Sol");
+      autonomy === "targeted" ? "Suited to pointed edits with a cheap check" : "Escalate long autonomous loops to GPT-6.2 Sol");
   }
 
-  if (modelId === "glm-5.3") {
-    dim("task", task === "coding" ? 4 : task === "reasoning" ? 3 : task === "analysis" ? 2 : task === "vision" ? -4 : 0,
-      task === "vision" ? "Text-only input; use GLM-5.3-Flash or another model for images" : "Z.ai's flagship for software engineering and agent work");
+  if (modelId === "gpt-6.1-terra") {
+    dim("task", task === "vision" ? 5 : task === "coding" ? 4 : task === "writing" ? 3 : task === "analysis" ? 3 : task === "reasoning" ? 2 : 0,
+      task === "vision" ? "OpenAI positions it for technical drawings, photos, and application screens"
+      : task === "writing" ? "Pitched for clear, natural drafting and revision"
+      : "A fast, balanced option below GPT-6.2 Sol; verify on your own task");
+    dim("scope", scope === "multifile" ? 4 : scope === "targeted" ? 2 : scope === "architecture" ? 1 : scope === "autonomous" ? 1 : 0,
+      "A 1.05M-token context covers normal implementation work");
+    dim("stakes", stakes === "production" ? 2 : stakes === "internal" ? 3 : stakes === "critical" ? -2 : 0,
+      stakes === "critical" ? "Escalate consequential decisions to a heavier tier" : "A reasonable everyday default with normal review");
+    dim("priority", priority === "balance" ? 5 : priority === "speed" ? 3 : 0,
+      "Half or less of GPT-5.6 Terra's token rates");
+    dim("autonomy", autonomy === "gaps" ? 3 : autonomy === "targeted" ? 2 : autonomy === "drive" ? 1 : 0,
+      "Supports computer use and tool loops through the Responses API");
+  }
+
+  if (modelId === "kimi-k3.2-flash") {
+    dim("task", task === "coding" ? 3 : task === "analysis" ? 4 : task === "vision" ? 3 : task === "writing" ? 1 : 0,
+      "Moonshot positions K3.2 Flash for high-volume everyday work next to K3.1 Pro");
+    dim("scope", scope === "multifile" ? 2 : scope === "targeted" ? 1 : scope === "architecture" ? -3 : 0,
+      scope === "architecture" ? "Moonshot leaves complex planning to K3.1 Pro" : "Flat pricing across a 1M-token context");
+    dim("stakes", stakes === "prototype" ? 3 : stakes === "internal" ? 3 : stakes === "critical" ? -4 : 0,
+      stakes === "critical" ? "Moonshot leaves careful review to K3.1 Pro" : "Low cost suits work you can check cheaply");
+    dim("priority", priority === "balance" ? 4 : priority === "speed" ? 2 : priority === "accuracy" ? -2 : 0,
+      priority === "speed" ? "Set a lower effort; the default is max" : "Low token rates, with thinking always on");
+    dim("autonomy", autonomy === "gaps" ? 2 : autonomy === "targeted" ? -1 : autonomy === "drive" ? 1 : 0,
+      autonomy === "targeted" ? "Moonshot warns it may look at files outside its scope" : "Set explicit file boundaries before a long run");
+  }
+
+  if (modelId === "glm-5.4") {
+    dim("task", task === "coding" ? 4 : task === "reasoning" ? 3 : task === "analysis" ? 2 : task === "vision" ? 3 : 0,
+      task === "vision" ? "Accepts images, video, and files, unlike the text-only GLM-5.3" : "Z.ai's flagship for software engineering and agent work");
     dim("scope", scope === "multifile" ? 4 : scope === "autonomous" ? 4 : scope === "architecture" ? 2 : scope === "targeted" ? -1 : 0,
       "Million-token context with always-on reasoning");
     dim("stakes", stakes === "internal" ? 3 : stakes === "prototype" ? 2 : stakes === "production" ? 2 : stakes === "critical" ? -2 : 0,
@@ -242,10 +270,10 @@ export function scoreDimensions(modelId: string, answers: Answers): ModelScore {
       "Built for agent harnesses; verify tool behavior before a long run");
   }
 
-  if (modelId === "gemini-3.8-flash" || modelId === "deepseek-v4.1-flash") {
-    const gemini = modelId === "gemini-3.8-flash";
+  if (modelId === "gemini-helium" || modelId === "deepseek-v4.1-flash") {
+    const gemini = modelId === "gemini-helium";
     dim("task", task === "vision" ? (gemini ? 7 : 5) : task === "coding" ? 4 : task === "analysis" ? 4 : 2,
-      gemini ? "Supports images, audio, video, PDFs, and text as input" : "Native vision with tool calls and JSON output");
+      gemini ? "Supports images, audio, video, documents, and text as input" : "Native vision with tool calls and JSON output");
     dim("scope", scope === "targeted" ? 4 : scope === "multifile" ? 4 : scope === "autonomous" ? 3 : 1,
       "Million-token capacity for broad input; keep the working context relevant");
     dim("stakes", stakes === "internal" ? 4 : stakes === "prototype" ? 3 : stakes === "production" ? 2 : -2,
@@ -286,15 +314,15 @@ export function scoreDimensions(modelId: string, answers: Answers): ModelScore {
   }
 
   // Editorial suitability scores from provider positioning; none of these has local results yet.
-  if (modelId === "gemini-4-argon") {
+  if (modelId === "gemini-4-neon") {
     dim("task", task === "coding" ? 4 : task === "reasoning" ? 3 : task === "vision" ? 3 : task === "analysis" ? 3 : task === "writing" ? 2 : 0,
-      "Google's recommended Gemini 4 model for most software engineering and knowledge work; verify on your own task");
+      "Google positions Neon for complex, interactive software engineering and dense knowledge work; verify on your own task");
     dim("scope", scope === "multifile" ? 4 : scope === "architecture" ? 3 : scope === "autonomous" ? 2 : scope === "targeted" ? 1 : 0,
       "A 1M shared input-and-output context leaves room for broad repository work");
     dim("stakes", stakes === "production" ? 3 : stakes === "internal" ? 2 : stakes === "critical" ? 0 : 0,
       "A reasonable everyday default with normal review");
     dim("priority", priority === "balance" ? 3 : priority === "accuracy" ? 3 : priority === "speed" ? -1 : 0,
-      priority === "speed" ? "A Flash model answers sooner for mechanical work" : "Lower token spend per turn than Carbon; introductory rates end November 30");
+      priority === "speed" ? "Helium answers sooner for mechanical work" : "Fewer output tokens than Carbon at a lower rate");
     dim("autonomy", autonomy === "gaps" ? 2 : autonomy === "drive" ? 2 : 0,
       "Supports tool use for agent loops with explicit checks");
   }
@@ -303,18 +331,18 @@ export function scoreDimensions(modelId: string, answers: Answers): ModelScore {
     dim("task", task === "reasoning" ? 5 : task === "coding" ? 5 : task === "analysis" ? 4 : task === "vision" ? 3 : 0,
       "Google's strongest Gemini model, positioned for complex coding, debugging, and research");
     dim("scope", scope === "architecture" ? 5 : scope === "autonomous" ? 5 : scope === "multifile" ? 4 : scope === "targeted" ? -3 : 0,
-      scope === "targeted" ? "Spends more tokens than Argon; heavy for a pointed edit" : "Built for long-horizon, multi-step agent work");
+      scope === "targeted" ? "Spends more tokens than Neon; heavy for a pointed edit" : "Built for long-horizon, multi-step agent work");
     dim("stakes", stakes === "critical" ? 5 : stakes === "production" ? 3 : stakes === "prototype" ? -3 : 0,
       "Use explicit acceptance checks before trusting a consequential result");
     dim("priority", priority === "accuracy" ? 6 : priority === "balance" ? 0 : priority === "speed" ? -4 : 0,
-      priority === "speed" ? "Reasons longer and uses more tokens per task than Argon" : "Same per-token rate as Argon, more tokens per task");
+      priority === "speed" ? "Reasons longer and uses more tokens per task than Neon" : "A higher rate than Neon, and more tokens per task");
     dim("autonomy", autonomy === "drive" ? 4 : autonomy === "gaps" ? 3 : autonomy === "targeted" ? -1 : 0,
       "A candidate for sustained execution with review checkpoints");
   }
 
   if (modelId === "haiku-5.5") {
     dim("task", task === "analysis" ? 3 : task === "coding" ? 2 : task === "writing" ? 2 : task === "reasoning" ? -2 : 0,
-      task === "reasoning" ? "Anthropic recommends Sonnet 5.5 or Opus 5.5 for complex reasoning"
+      task === "reasoning" ? "Anthropic points complex reasoning to its Sonnet and Opus models"
       : "Positioned for summaries, extraction, classification, and subagent work");
     dim("scope", scope === "targeted" ? 3 : scope === "autonomous" ? -2 : scope === "architecture" ? -2 : 0,
       scope === "targeted" ? "Fastest current Claude model for short, well-defined tasks" : "");
@@ -569,10 +597,10 @@ export function scoreDimensions(modelId: string, answers: Answers): ModelScore {
     if (modelId === "composer-2.5") dims.push({ dimension: "interaction", points: -2, reason: "Dampen double-counting: autonomous scope + drive autonomy overlap" });
   }
   if (stakes === "critical" && scope === "autonomous") {
-    if (modelId === "opus-4.8" || modelId === "opus-5" || modelId === "opus-5.5") dims.push({ dimension: "interaction", points: 2, reason: "Critical stakes + autonomous scope: frontier reasoning earns its cost" });
+    if (modelId === "opus-4.8" || modelId === "opus-5" || modelId === "opus-5.6") dims.push({ dimension: "interaction", points: 2, reason: "Critical stakes + autonomous scope: frontier reasoning earns its cost" });
   }
   if (stakes === "critical" && priority === "accuracy") {
-    if (modelId === "opus-4.8" || modelId === "opus-5" || modelId === "opus-5.5") dims.push({ dimension: "interaction", points: 2, reason: "Critical + accuracy: strongest quality signal — Opus is the right choice" });
+    if (modelId === "opus-4.8" || modelId === "opus-5" || modelId === "opus-5.6") dims.push({ dimension: "interaction", points: 2, reason: "Critical + accuracy: strongest quality signal — Opus is the right choice" });
     if (modelId === "composer-2.5") dims.push({ dimension: "interaction", points: -1, reason: "Critical + accuracy: autonomy risk outweighs speed benefit" });
   }
 
@@ -655,7 +683,7 @@ export function getRanking<
       cautionMessage =
         "Composer 2.5 is tighter than 2.0, but for critical systems still add explicit checkpoints and review every diff before merging.";
     }
-    if (answers.stakes === "critical" && (winner.model.id === "sonnet-5" || winner.model.id === "sonnet-5.5")) {
+    if (answers.stakes === "critical" && (winner.model.id === "sonnet-5" || winner.model.id === "sonnet-5.6")) {
       hasCaution = true;
       cautionMessage =
         "Sonnet's scope drift is risky in critical systems. Set explicit constraints: 'do not modify files outside X' and review the full diff carefully.";
